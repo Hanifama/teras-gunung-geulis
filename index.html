@@ -88,8 +88,8 @@
         <li><a href="#home">Beranda</a></li>
         <li><a href="#categories">Ketegori</a></li>
         <li><a href="#gallery">Galeri</a></li>
+        <li><a href="#menu">Menu Kami</a></li>
         <li><a href="#contact">Info Pesan</a></li>
-        <li><a href="/menu.html">Menu Kami</a></li>
       </ul>
 
       <div class="nav__btns">
@@ -656,11 +656,11 @@
 
         if (cart.length === 0) {
           cartItemsContainer.innerHTML = `
-      <div style="text-align: center; padding: 20px;">
-        <i class="ri-shopping-cart-line" style="font-size: 48px; color: #aaa;"></i>
-        <p style="margin-top: 10px; font-size: 16px; color: #666;">Maaf, keranjang kamu masih kosong.</p>
-      </div>
-    `;
+        <div style="text-align: center; padding: 20px;">
+          <i class="ri-shopping-cart-line" style="font-size: 48px; color: #aaa;"></i>
+          <p style="margin-top: 10px; font-size: 16px; color: #666;">Maaf, keranjang kamu masih kosong.</p>
+        </div>
+      `;
           cartFooter.style.display = "none";
           return;
         }
@@ -670,22 +670,22 @@
           total += itemTotal;
 
           cartItemsContainer.innerHTML += `
-      <div class="cart-item">
-        <div style="flex: 1;">
-          <h4 style="margin: 0 0 4px 0;">${item.name}</h4>
-          <p style="margin: 0; font-size: 14px; color: #555;">Harga: Rp. ${item.price.toLocaleString("id-ID")}</p>
-          <p style="margin: 0; font-size: 14px; color: #555;">Subtotal: Rp. ${itemTotal.toLocaleString("id-ID")}</p>
-        </div>
-        <div class="qty-controls">
-          <button onclick="changeQty(${index}, -1)">-</button>
-          <span>${item.qty}</span>
-          <button onclick="changeQty(${index}, 1)">+</button>
-          <button class="remove-btn" onclick="removeItem(${index})">
-              <i class="fa-solid fa-trash-can"></i>
-          </button>
-        </div>
-      </div>
-    `;
+            <div class="cart-item">
+              <div style="flex: 1;">
+                <h4 style="margin: 0 0 4px 0;">${item.name}</h4>
+                <p style="margin: 0; font-size: 14px; color: #555;">Harga: Rp. ${item.price.toLocaleString("id-ID")}</p>
+                <p style="margin: 0; font-size: 14px; color: #555;">Subtotal: Rp. ${itemTotal.toLocaleString("id-ID")}</p>
+              </div>
+              <div class="qty-controls">
+                <button onclick="changeQty(${index}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button onclick="changeQty(${index}, 1)">+</button>
+                <button class="remove-btn" onclick="removeItem(${index})">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+          `;
         });
 
         cartTotal.textContent = "Rp. " + total.toLocaleString("id-ID");
