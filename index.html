@@ -259,7 +259,7 @@
         <div class="popular__card">
           <img src="assets/coming_soon-removebg.png" alt="Mille Crapes" />
           <div class="popular__card__content">
-            <h4>Red Velvet</h4>
+            <h4>Coming Soon 1</h4>
             <h3>Rp. 20.000</h3>
             <button class="add-to-cart-btn">
               <i class="ri-shopping-cart-2-line"></i> Masukan Keranjang
@@ -270,7 +270,7 @@
         <div class="popular__card">
           <img src="assets/coming_soon-removebg.png" alt="Mille Crapes" />
           <div class="popular__card__content">
-            <h4>Tiramisu</h4>
+            <h4>Coming Soon 2</h4>
             <h3>Rp. 20.000</h3>
             <button class="add-to-cart-btn">
               <i class="ri-shopping-cart-2-line"></i> Masukan Keranjang
@@ -281,7 +281,7 @@
         <div class="popular__card">
           <img src="assets/coming_soon-removebg.png" alt="Mille Crapes" />
           <div class="popular__card__content">
-            <h4>Matcha</h4>
+            <h4>Coming Soon 3</h4>
             <h3>Rp. 20.000</h3>
             <button class="add-to-cart-btn">
               <i class="ri-shopping-cart-2-line"></i> Masukan Keranjang
@@ -446,84 +446,111 @@
     <!-- Modal Keranjang -->
     <div class="cart-modal" id="cartModal">
       <div class="cart-content">
-        <h3>Keranjang Kamu</h3>
+        <h3>
+          <i class="fa-solid fa-cart-shopping"></i>
+          Keranjang Kamu
+        </h3>
+
         <div id="cartItems"></div>
 
         <div class="cart-footer" style="display: none">
-          <strong>Total: <span id="cartTotal">Rp. 0</span></strong>
+          <strong>
+            <i class="fa-solid fa-wallet"></i>
+            Total:
+            <span id="cartTotal">Rp. 0</span>
+          </strong>
 
-          <!-- Input alamat -->
-          <textarea
-            id="cartAddress"
-            type="text"
-            placeholder="Nomor Meja Anda"
-            style="
-              width: 100%;
-              margin-top: 10px;
-              height: 80px;
-              padding: 5px;
-              border-radius: 6px;
-              resize: vertical;
-            "
-          ></textarea>
+          <!-- Nama Pemesan -->
+          <div style="position: relative; margin-top: 12px">
+            <i
+              class="fa-solid fa-user"
+              style="
+                position: absolute;
+                left: 12px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #888;
+              "
+            ></i>
 
-          <!-- Input catatan -->
-          <textarea
-            id="cartNote"
-            placeholder="Catatan (opsional) - note: berikan penjelasan (contoh: Jus Mangga jangan pakai es)"
-            style="
-              width: 100%;
-              margin-top: 10px;
-              height: 80px;
-              padding: 5px;
-              border-radius: 6px;
-              resize: vertical;
-            "
-          ></textarea>
+            <input
+              id="customerName"
+              type="text"
+              placeholder="Pesanan Atas Nama"
+              style="
+                width: 100%;
+                padding: 10px 10px 10px 40px;
+                border-radius: 6px;
+                border: 1px solid #ddd;
+              "
+            />
+          </div>
 
-          <!-- Tombol Pesan Sekarang -->
+          <!-- Nomor Meja -->
+          <div style="position: relative; margin-top: 10px">
+            <i
+              class="fa-solid fa-chair"
+              style="
+                position: absolute;
+                left: 12px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #888;
+              "
+            ></i>
+
+            <input
+              id="cartAddress"
+              type="text"
+              placeholder="Nomor Meja"
+              style="
+                width: 100%;
+                padding: 10px 10px 10px 40px;
+                border-radius: 6px;
+                border: 1px solid #ddd;
+              "
+            />
+          </div>
+
+          <!-- Catatan -->
+          <div style="position: relative; margin-top: 10px">
+            <i
+              class="fa-solid fa-note-sticky"
+              style="position: absolute; left: 12px; top: 16px; color: #888"
+            ></i>
+
+            <textarea
+              id="cartNote"
+              placeholder="Catatan (opsional) - contoh: Kopi Susu Less sugar"
+              style="
+                width: 100%;
+                height: 90px;
+                padding: 10px 10px 10px 40px;
+                border-radius: 6px;
+                border: 1px solid #ddd;
+                resize: vertical;
+              "
+            ></textarea>
+          </div>
+
+          <!-- Tombol Pesan -->
           <button
             onclick="redirectToWhatsApp()"
             class="checkout-btn"
-            style="margin-top: 10px"
+            style="margin-top: 15px"
           >
+            <i class="fa-brands fa-whatsapp"></i>
             Pesan Sekarang
           </button>
         </div>
 
-        <button onclick="closeCart()" class="close-cart">Tutup</button>
+        <button onclick="closeCart()" class="close-cart">
+          <i class="fa-solid fa-xmark"></i>
+          Tutup
+        </button>
       </div>
     </div>
     <!-- End Modal Keranjang -->
-
-    <!-- Modal Pilihan Pembayaran -->
-    <div class="payment-modal" id="paymentModal" style="display: none">
-      <div class="payment-content">
-        <h3 class="payment-title">Pilih Metode Pembayaran</h3>
-
-        <div class="payment-options">
-          <button onclick="selectPayment('transfer')" class="payment-btn">
-            Transfer Bank
-          </button>
-          <button onclick="selectPayment('qris')" class="payment-btn">
-            QRIS
-          </button>
-          <button onclick="selectPayment('cash')" class="payment-btn">
-            COD (Bayar di Tempat)
-          </button>
-        </div>
-
-        <div id="paymentInfo" class="payment-info"></div>
-
-        <button onclick="confirmPayment()" class="checkout-btn">
-          Lanjutkan Pesan
-        </button>
-        <button onclick="closePaymentModal()" class="cancel-btn">
-          Kembali ke Keranjang
-        </button>
-      </div>
-    </div>
-    <!-- End Modal Pilihan Pembayaran -->
 
     <!-- Script Scrool -->
     <script src="https://unpkg.com/scrollreveal"></script>
@@ -540,84 +567,67 @@
 
     <!-- Script Modal Keranjang & Pilih Pembayaran -->
     <script>
-      let selectedPayment = "";
-
-      function closePaymentModal() {
-        document.getElementById("paymentModal").style.display = "none";
-      }
-
       function redirectToWhatsApp() {
-        if (cart.length === 0) return alert("Keranjang masih kosong!");
-        const address = document.getElementById("cartAddress").value.trim();
-        if (!address) return alert("Silakan isi alamat pengantaran.");
-
-        // tampilkan modal metode pembayaran
-        document.getElementById("paymentModal").style.display = "flex";
-      }
-
-      function selectPayment(method) {
-        selectedPayment = method;
-        const info = document.getElementById("paymentInfo");
-
-        if (method === "transfer") {
-          info.innerHTML = `
-          <strong class="text-blue-600">Transfer ke:</strong><br>
-          <span class="font-medium">BCA - 1234567890 a.n. Belanjaku</span><br><br>
-          <span class="text-red-600 font-semibold">⚠ Setelah melakukan transfer, harap kirim bukti transfer ke WhatsApp beserta pesanan yang dipesan untuk validasi pesanan kamu.</span>
-        `;
-        } else if (method === "qris") {
-          info.innerHTML = `
-          <strong class="text-yellow-600">QRIS:</strong><br>
-          Silakan scan QR code di bawah ini:<br><br>
-          <img src="assets/qr.png" alt="QRIS" class="rounded-lg mx-auto">
-          <span class="text-red-600 font-semibold">⚠ Setelah melakukan transfer, harap kirim bukti transfer ke WhatsApp beserta pesanan yang dipesan untuk validasi pesanan kamu.</span>
-        `;
-        } else {
-          info.innerHTML = `
-          <strong class="text-green-600">COD Bayar di Tempat:</strong><br>
-          Kamu akan membayar langsung saat pesanan diantar.
-        `;
-        }
-      }
-
-      function confirmPayment() {
-        if (!selectedPayment) {
-          alert("Silakan pilih metode pembayaran terlebih dahulu.");
+        if (cart.length === 0) {
+          alert("Keranjang masih kosong!");
           return;
         }
 
-        const address = document.getElementById("cartAddress").value.trim();
-        const catatan = document.getElementById("cartNote").value.trim();
-        const noWa = "6285864010025";
+        const customerName = document
+          .getElementById("customerName")
+          .value.trim();
 
-        let pesan = `*PESANAN BARU*\n\nHalo! Aku mau pesan, berikut rincian pesananku ya:\n\n`;
+        const tableNumber = document.getElementById("cartAddress").value.trim();
+
+        const catatan = document.getElementById("cartNote").value.trim();
+
+        if (!customerName) {
+          alert("Silakan isi nama pemesan.");
+          return;
+        }
+
+        if (!tableNumber) {
+          alert("Silakan isi nomor meja.");
+          return;
+        }
+
+        const noWa = "628888200925";
+
+        let pesan = `*PESANAN BARU*\n\n`;
+
+        pesan += `*Atas Nama* : ${customerName}\n`;
+        pesan += `*Nomor Meja* : ${tableNumber}\n\n`;
+
+        pesan += `*Detail Pesanan*\n`;
+        pesan += `━━━━━━━━━━━━━━━━━━\n`;
 
         cart.forEach((item, index) => {
-          pesan += `${index + 1}. ${item.name}\n   Jumlah Pesan: ${item.qty}\n   Harga Satuan: Rp ${item.price.toLocaleString("id-ID")}\n   Subtotal: Rp ${(item.price * item.qty).toLocaleString("id-ID")}\n\n`;
+          pesan += `${index + 1}. *${item.name}*\n`;
+          pesan += `   • Jumlah : ${item.qty}\n`;
+          pesan += `   • Harga : Rp ${item.price.toLocaleString("id-ID")}\n`;
+          pesan += `   • Subtotal : Rp ${(item.price * item.qty).toLocaleString(
+            "id-ID",
+          )}\n\n`;
         });
 
-        const total = cart.reduce((acc, cur) => acc + cur.price * cur.qty, 0);
-        pesan += `*Total: Rp ${total.toLocaleString("id-ID")}*\n\n`;
-        pesan += `*Alamat Pengantaran:*\n${address}\n\n`;
+        const total = cart.reduce((total, item) => {
+          return total + item.price * item.qty;
+        }, 0);
 
-        if (catatan) {
-          pesan += `*Catatan Tambahan:*\n${catatan}\n\n`;
+        pesan += `━━━━━━━━━━━━━━━━━━\n`;
+        pesan += `*TOTAL* : Rp ${total.toLocaleString("id-ID")}\n\n`;
+
+        if (catatan !== "") {
+          pesan += `*Catatan*\n`;
+          pesan += `${catatan}\n\n`;
         }
 
-        if (selectedPayment === "transfer") {
-          pesan += `*Metode Pembayaran:* Transfer Bank\n\n`;
-        } else if (selectedPayment === "qris") {
-          pesan += `*Metode Pembayaran:* QRIS\n\n`;
-        } else {
-          pesan += `*Metode Pembayaran:* Bayar di Tempat (Cash)\n\n`;
-        }
-
-        pesan += `\nMohon dicek dan dikonfirmasi ya. Terima kasih!`;
+        pesan += `Terima kasih \n`;
+        pesan += `Mohon konfirmasi pesanan saya ya.`;
 
         const url = `https://wa.me/${noWa}?text=${encodeURIComponent(pesan)}`;
-        window.open(url, "_blank");
 
-        document.getElementById("paymentModal").style.display = "none";
+        window.open(url, "_blank");
       }
     </script>
 
@@ -670,7 +680,9 @@
           <button onclick="changeQty(${index}, -1)">-</button>
           <span>${item.qty}</span>
           <button onclick="changeQty(${index}, 1)">+</button>
-          <button onclick="removeItem(${index})">🗑️</button>
+          <button class="remove-btn" onclick="removeItem(${index})">
+              <i class="fa-solid fa-trash-can"></i>
+          </button>
         </div>
       </div>
     `;
