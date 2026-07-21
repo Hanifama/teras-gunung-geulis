@@ -1,456 +1,944 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pesan Makanan | Teras Gunung Geulis</title>
 
-    <!-- Primary SEO -->
-    <title>Daftar Menu Teras Gunung Geulis | Makanan & Minuman Terbaru</title>
-
-    <meta
-      name="description"
-      content="Lihat daftar menu Teras Gunung Geulis mulai dari makanan khas Nusantara, aneka camilan, kopi, minuman segar, hingga hidangan favorit dengan harga terbaik di wisata kuliner Gunung Geulis."
-    />
-
-    <meta
-      name="keywords"
-      content="menu Teras Gunung Geulis, daftar menu, harga menu, makanan nusantara, minuman, kopi, cafe Gunung Geulis, restoran Sumedang, wisata kuliner Bandung, tempat makan keluarga"
-    />
-
-    <meta name="author" content="Teras Gunung Geulis" />
-    <meta name="robots" content="index, follow" />
-
-    <!-- Canonical -->
-    <link rel="canonical" href="https://terasgununggeulis.com/menu.html" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content="Daftar Menu Teras Gunung Geulis | Makanan & Minuman"
-    />
-    <meta
-      property="og:description"
-      content="Temukan berbagai pilihan makanan, minuman, kopi, camilan, dan hidangan favorit di Teras Gunung Geulis dengan suasana alam yang nyaman."
-    />
-    <meta
-      property="og:image"
-      content="https://terasgununggeulis.com/assets/images/og-menu.jpg"
-    />
-    <meta property="og:url" content="https://terasgununggeulis.com/menu.html" />
-    <meta property="og:site_name" content="Teras Gunung Geulis" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Daftar Menu Teras Gunung Geulis" />
-    <meta
-      name="twitter:description"
-      content="Jelajahi menu makanan, minuman, kopi, dan hidangan favorit di Teras Gunung Geulis."
-    />
-    <meta
-      name="twitter:image"
-      content="https://terasgununggeulis.com/assets/images/og-menu.jpg"
-    />
-
-    <!-- Favicon -->
-    <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
-
-    <!-- Remix Icon -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="styles.css" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#2E7D32",
+              secondary: "#66BB6A",
+              accent: "#F9A825",
+              bgsoft: "#F8FAF7",
+              ink: "#1F2937",
+            },
+            fontFamily: {
+              heading: ["Poppins", "sans-serif"],
+              body: ["Inter", "sans-serif"],
+            },
+            boxShadow: {
+              card: "0 4px 20px -4px rgba(46,125,50,0.12)",
+              cardHover: "0 12px 32px -8px rgba(46,125,50,0.22)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f8faf7;
+        color: #1f2937;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-heading {
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* Custom scrollbar for cart */
+      .cart-scroll::-webkit-scrollbar {
+        width: 6px;
+      }
+      .cart-scroll::-webkit-scrollbar-thumb {
+        background: #c8e0c9;
+        border-radius: 999px;
+      }
+      .cart-scroll::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      /* Drawer transitions */
+      #cartDrawer {
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      #cartOverlay {
+        transition: opacity 0.35s ease;
+      }
+
+      /* Card add animation */
+      @keyframes pop {
+        0% {
+          transform: scale(1);
+        }
+        40% {
+          transform: scale(0.94);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .pop-anim {
+        animation: pop 0.35s ease;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-24px);
+          opacity: 0;
+        }
+      }
+      .float-up {
+        animation: floatUp 0.7s ease forwards;
+      }
+
+      /* Toast */
+      #toast {
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Badge ping */
+      @keyframes badgeBump {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.35);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .badge-bump {
+        animation: badgeBump 0.35s ease;
+      }
+
+      .leaf-divider {
+        height: 3px;
+        width: 56px;
+        background: linear-gradient(90deg, #2e7d32, #66bb6a);
+        border-radius: 999px;
+      }
+
+      .menu-card {
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .menu-card:hover {
+        transform: translateY(-6px);
+      }
+
+      .filter-pill {
+        transition: all 0.25s ease;
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
   </head>
 
-  <body>
-    <!-- Navbar -->
-    <nav class="navbar">
-      <div class="nav__header">
-        <div class="nav__logo">
-          <a href="#" class="logo">Teras Gunung<span> Geulis</span></a>
-        </div>
-        <div class="nav__menu__btn" id="menu-btn">
-          <i class="ri-menu-3-line"></i>
-        </div>
-      </div>
+  <body class="bg-bgsoft text-ink font-body antialiased">
+    <!-- ===================== NAVBAR ===================== -->
+    <header
+      class="sticky top-0 z-40 bg-bgsoft/90 backdrop-blur-md border-b border-primary/10"
+    >
+      <div
+        class="max-w-7xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between"
+      >
+        <a href="#" class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-heading font-bold text-lg"
+          >
+            T
+          </div>
+          <div class="leading-tight">
+            <p class="font-heading font-semibold text-lg text-primary">
+              Teras Gunung Geulis
+            </p>
+            <p class="text-[11px] tracking-widest uppercase text-ink/50">
+              Cafe &amp; Resto
+            </p>
+          </div>
+        </a>
 
-      <div class="nav__btns">
-        <button class="btn" title="Lihat Keranjang">
-          <i class="ri-shopping-cart-line"></i>
-          <span id="cart-count" class="cart-badge">0</span>
+        <button
+          id="cartBtn"
+          class="relative flex items-center gap-2 bg-primary hover:bg-primary/90 text-white pl-4 pr-5 py-2.5 rounded-full shadow-card transition-colors"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-5 h-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 1.914-4.706 2.34-7.192a1.125 1.125 0 00-1.06-1.298H5.106M14.25 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm-8.25 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"
+            />
+          </svg>
+          <span class="hidden sm:inline text-sm font-semibold">Keranjang</span>
+          <span
+            id="cartBadge"
+            class="absolute -top-2 -right-2 bg-accent text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center"
+            >0</span
+          >
         </button>
       </div>
-    </nav>
-    <!-- End Navbar -->
+    </header>
 
-    <!-- Menu -->
-    <section
-      class="section__container popular__container"
-      id="menu"
-      style="padding-top: 8rem"
-    >
-      <h2 class="section__header">Menu Favorit Kami</h2>
-      <p
-        style="
-          text-align: left;
-          max-width: 700px;
-          margin: 10px 0 0;
-          color: #555;
-          line-height: 1.8;
-          font-size: 16px;
-        "
+    <!-- ===================== HERO ===================== -->
+    <section class="relative overflow-hidden">
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-primary/[0.06] to-transparent"
+      ></div>
+      <div
+        class="max-w-4xl mx-auto px-5 md:px-8 pt-16 pb-10 text-center relative"
       >
-        Temukan berbagai pilihan makanan dan minuman favorit di Teras Gunung
-        Geulis, mulai dari hidangan nusantara, camilan lezat, hingga kopi dan
-        minuman segar yang cocok dinikmati bersama keluarga, sahabat, maupun
-        pasangan dengan suasana alam pegunungan yang sejuk dan nyaman.
-      </p>
-      <div class="popular__grid">
-        <div class="popular__card">
-          <img src="assets/coming_soon-removebg.png" alt="Mille Crapes" />
-          <div class="popular__card__content">
-            <h4>Coming Soon 1</h4>
-            <h3>Rp. 20.000</h3>
-            <button class="add-to-cart-btn">
-              <i class="ri-shopping-cart-2-line"></i> Masukan Keranjang
-            </button>
-          </div>
+        <span
+          class="inline-block text-xs tracking-[0.2em] uppercase text-secondary font-semibold mb-4"
+          >Katalog Digital</span
+        >
+        <h1
+          class="font-heading text-3xl md:text-5xl font-bold text-primary leading-tight"
+        >
+          Pesan Menu Favorit Anda
+        </h1>
+        <div class="leaf-divider mx-auto my-5"></div>
+        <p class="text-ink/60 text-base md:text-lg max-w-xl mx-auto">
+          Nikmati berbagai pilihan makanan dan minuman sambil menikmati panorama
+          Teras Gunung Geulis.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== SEARCH + FILTER ===================== -->
+    <section class="max-w-7xl mx-auto px-5 md:px-8 mb-8">
+      <div class="flex flex-col gap-5">
+        <!-- Search -->
+        <div class="relative max-w-md mx-auto w-full">
+          <svg
+            class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ink/30"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Cari menu favorit Anda..."
+            class="w-full bg-white border border-primary/15 rounded-full py-3 pl-11 pr-4 text-sm shadow-card placeholder:text-ink/35 focus:border-primary/40 focus:ring-2 focus:ring-primary/10 transition"
+          />
         </div>
 
-        <div class="popular__card">
-          <img src="assets/coming_soon-removebg.png" alt="Mille Crapes" />
-          <div class="popular__card__content">
-            <h4>Coming Soon 2</h4>
-            <h3>Rp. 20.000</h3>
-            <button class="add-to-cart-btn">
-              <i class="ri-shopping-cart-2-line"></i> Masukan Keranjang
-            </button>
-          </div>
-        </div>
-
-        <div class="popular__card">
-          <img src="assets/coming_soon-removebg.png" alt="Mille Crapes" />
-          <div class="popular__card__content">
-            <h4>Coming Soon 3</h4>
-            <h3>Rp. 20.000</h3>
-            <button class="add-to-cart-btn">
-              <i class="ri-shopping-cart-2-line"></i> Masukan Keranjang
-            </button>
-          </div>
+        <!-- Filter Pills -->
+        <div id="filterWrap" class="flex flex-wrap justify-center gap-3">
+          <button
+            data-filter="Semua"
+            class="filter-btn filter-pill bg-primary text-white px-5 py-2 rounded-full text-sm font-semibold shadow-card"
+          >
+            Semua
+          </button>
+          <button
+            data-filter="Makanan"
+            class="filter-btn filter-pill bg-white text-ink/70 px-5 py-2 rounded-full text-sm font-medium border border-primary/10 hover:border-primary/30"
+          >
+            Makanan
+          </button>
+          <button
+            data-filter="Minuman"
+            class="filter-btn filter-pill bg-white text-ink/70 px-5 py-2 rounded-full text-sm font-medium border border-primary/10 hover:border-primary/30"
+          >
+            Minuman
+          </button>
+          <button
+            data-filter="Snack"
+            class="filter-btn filter-pill bg-white text-ink/70 px-5 py-2 rounded-full text-sm font-medium border border-primary/10 hover:border-primary/30"
+          >
+            Snack
+          </button>
+          <button
+            data-filter="Kopi"
+            class="filter-btn filter-pill bg-white text-ink/70 px-5 py-2 rounded-full text-sm font-medium border border-primary/10 hover:border-primary/30"
+          >
+            Kopi
+          </button>
         </div>
       </div>
     </section>
-    <!-- End Menu -->
 
-    <!-- Footer -->
-    <footer>
-      <div class="section__container footer__container">
-        <div class="footer__col">
-          <a href="#" class="logo">Teras Gunung<span> Geulis</span></a>
-        </div>
-      </div>
-      <div class="footer__bar">
-        © <span id="copyright-year"></span>
-        Teras Gunung Geulis. Seluruh Hak Cipta Dilindungi.
-      </div>
-    </footer>
-    <!-- End Footer -->
+    <!-- ===================== MENU GRID ===================== -->
+    <main class="max-w-7xl mx-auto px-5 md:px-8 pb-28">
+      <div
+        id="menuGrid"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+      ></div>
+      <p id="emptyState" class="hidden text-center text-ink/40 py-16">
+        Menu tidak ditemukan. Coba kata kunci lain.
+      </p>
+    </main>
 
-    <!-- Modal Keranjang -->
-    <div class="cart-modal" id="cartModal">
-      <div class="cart-content">
-        <h3>
-          <i class="fa-solid fa-cart-shopping"></i>
-          Keranjang Kamu
-        </h3>
+    <!-- ===================== CART OVERLAY + DRAWER ===================== -->
+    <div
+      id="cartOverlay"
+      class="fixed inset-0 bg-ink/40 backdrop-blur-sm z-40 opacity-0 pointer-events-none"
+    ></div>
 
-        <div id="cartItems"></div>
-
-        <div class="cart-footer" style="display: none">
-          <strong>
-            <i class="fa-solid fa-wallet"></i>
-            Total:
-            <span id="cartTotal">Rp. 0</span>
-          </strong>
-
-          <!-- Nama Pemesan -->
-          <div style="position: relative; margin-top: 12px">
-            <i
-              class="fa-solid fa-user"
-              style="
-                position: absolute;
-                left: 12px;
-                top: 50%;
-                transform: translateY(-50%);
-                color: #888;
-              "
-            ></i>
-
-            <input
-              id="customerName"
-              type="text"
-              placeholder="Pesanan Atas Nama"
-              style="
-                width: 100%;
-                padding: 10px 10px 10px 40px;
-                border-radius: 6px;
-                border: 1px solid #ddd;
-              "
-            />
-          </div>
-
-          <!-- Nomor Meja -->
-          <div style="position: relative; margin-top: 10px">
-            <i
-              class="fa-solid fa-chair"
-              style="
-                position: absolute;
-                left: 12px;
-                top: 50%;
-                transform: translateY(-50%);
-                color: #888;
-              "
-            ></i>
-
-            <input
-              id="cartAddress"
-              type="text"
-              placeholder="Nomor Meja"
-              style="
-                width: 100%;
-                padding: 10px 10px 10px 40px;
-                border-radius: 6px;
-                border: 1px solid #ddd;
-              "
-            />
-          </div>
-
-          <!-- Catatan -->
-          <div style="position: relative; margin-top: 10px">
-            <i
-              class="fa-solid fa-note-sticky"
-              style="position: absolute; left: 12px; top: 16px; color: #888"
-            ></i>
-
-            <textarea
-              id="cartNote"
-              placeholder="Catatan (opsional) - contoh: Kopi Susu Less sugar"
-              style="
-                width: 100%;
-                height: 90px;
-                padding: 10px 10px 10px 40px;
-                border-radius: 6px;
-                border: 1px solid #ddd;
-                resize: vertical;
-              "
-            ></textarea>
-          </div>
-
-          <!-- Tombol Pesan -->
-          <button
-            onclick="redirectToWhatsApp()"
-            class="checkout-btn"
-            style="margin-top: 15px"
+    <aside
+      id="cartDrawer"
+      class="fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white z-50 shadow-2xl translate-x-full flex flex-col"
+    >
+      <!-- Drawer Header -->
+      <div
+        class="flex items-center justify-between px-6 py-5 border-b border-primary/10"
+      >
+        <h2 class="font-heading text-xl font-semibold text-primary">
+          Keranjang Anda
+        </h2>
+        <button
+          id="closeCart"
+          class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-primary/5 transition-colors"
+        >
+          <svg
+            class="w-5 h-5 text-ink/60"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
           >
-            <i class="fa-brands fa-whatsapp"></i>
-            Pesan Sekarang
-          </button>
-        </div>
-
-        <button onclick="closeCart()" class="close-cart">
-          <i class="fa-solid fa-xmark"></i>
-          Tutup
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
         </button>
       </div>
+
+      <!-- Cart Items -->
+      <div
+        id="cartItemsWrap"
+        class="cart-scroll flex-1 overflow-y-auto px-6 py-4 space-y-4"
+      >
+        <!-- filled by JS -->
+      </div>
+
+      <div
+        id="cartEmpty"
+        class="hidden flex-1 flex flex-col items-center justify-center text-center px-6 text-ink/35"
+      >
+        <svg
+          class="w-14 h-14 mb-3"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 1.914-4.706 2.34-7.192a1.125 1.125 0 00-1.06-1.298H5.106M14.25 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm-8.25 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"
+          />
+        </svg>
+        <p class="text-sm">
+          Keranjang Anda masih kosong.<br />Yuk pilih menu favorit Anda.
+        </p>
+      </div>
+
+      <!-- Order Form + Total -->
+      <div class="border-t border-primary/10 px-6 py-5 space-y-4 bg-bgsoft/60">
+        <div class="flex items-center justify-between text-base font-semibold">
+          <span class="text-ink/70">Total</span>
+          <span id="cartTotal" class="text-primary font-heading text-xl"
+            >Rp 0</span
+          >
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="text-xs font-medium text-ink/50 mb-1 block"
+              >Nama Pemesan <span class="text-accent">*</span></label
+            >
+            <input
+              id="namaPemesan"
+              type="text"
+              placeholder="Contoh: Budi Santoso"
+              class="w-full bg-white border border-primary/15 rounded-xl px-4 py-2.5 text-sm focus:border-primary/40 focus:ring-2 focus:ring-primary/10 transition"
+            />
+          </div>
+          <div>
+            <label class="text-xs font-medium text-ink/50 mb-1 block"
+              >Nomor Meja <span class="text-accent">*</span></label
+            >
+            <input
+              id="nomorMeja"
+              type="text"
+              placeholder="Contoh: 12"
+              class="w-full bg-white border border-primary/15 rounded-xl px-4 py-2.5 text-sm focus:border-primary/40 focus:ring-2 focus:ring-primary/10 transition"
+            />
+          </div>
+          <div>
+            <label class="text-xs font-medium text-ink/50 mb-1 block"
+              >Catatan Tambahan
+              <span class="text-ink/30">(opsional)</span></label
+            >
+            <textarea
+              id="catatan"
+              rows="2"
+              placeholder="Contoh: Kopi Susu Less Sugar, dll."
+              class="w-full bg-white border border-primary/15 rounded-xl px-4 py-2.5 text-sm resize-none focus:border-primary/40 focus:ring-2 focus:ring-primary/10 transition"
+            ></textarea>
+          </div>
+        </div>
+
+        <button
+          id="orderBtn"
+          class="w-full bg-primary hover:bg-primary/90 text-white font-heading font-semibold py-3.5 rounded-full shadow-card hover:shadow-cardHover transition-all flex items-center justify-center gap-2"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+            ></path>
+            <path
+              d="M12.004 2.003c-5.523 0-10 4.477-10 10 0 1.766.463 3.484 1.34 5.002L2 22l5.117-1.334A9.958 9.958 0 0012.004 22c5.522 0 10-4.477 10-10s-4.478-9.997-10-9.997zm0 18.09a8.09 8.09 0 01-4.124-1.128l-.296-.176-3.037.792.81-2.958-.192-.304a8.086 8.086 0 01-1.244-4.319c0-4.474 3.638-8.112 8.113-8.112 4.474 0 8.112 3.638 8.112 8.112 0 4.474-3.638 8.093-8.142 8.093z"
+            ></path>
+          </svg>
+          Pesan Sekarang
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===================== STICKY MOBILE CART BUTTON ===================== -->
+    <button
+      id="mobileCartBtn"
+      class="md:hidden hidden fixed bottom-5 left-5 right-5 z-30 bg-primary text-white rounded-full py-4 px-6 shadow-cardHover flex items-center justify-between font-heading font-semibold"
+    >
+      <span class="flex items-center gap-2">
+        <svg
+          class="w-5 h-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 1.914-4.706 2.34-7.192a1.125 1.125 0 00-1.06-1.298H5.106M14.25 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm-8.25 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"
+          />
+        </svg>
+        <span id="mobileCartCount">0 item</span>
+      </span>
+      <span id="mobileCartTotal">Rp 0</span>
+    </button>
+
+    <!-- ===================== TOAST ===================== -->
+    <div
+      id="toast"
+      class="fixed top-24 left-1/2 -translate-x-1/2 z-[60] bg-ink text-white text-sm font-medium px-5 py-3 rounded-full shadow-cardHover opacity-0 -translate-y-4 pointer-events-none flex items-center gap-2"
+    >
+      <svg
+        class="w-4 h-4 text-secondary"
+        fill="currentColor"
+        viewBox="0 0 20 20"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+          clip-rule="evenodd"
+        />
+      </svg>
+      <span id="toastText">Menu berhasil ditambahkan</span>
     </div>
-    <!-- End Modal Keranjang -->
 
-    <!-- Script Scrool -->
-    <script src="https://unpkg.com/scrollreveal"></script>
+    <footer
+      class="border-t border-primary/10 py-8 text-center text-xs text-ink/40"
+    >
+      &copy; 2026 Teras Gunung Geulis. Pemesanan dicatat secara digital,
+      pembayaran dilakukan di lokasi.
+    </footer>
 
-    <!-- Script Animasi & Mobile navbar -->
-    <script src="main.js"></script>
-
-    <!-- Script Footer Tahun -->
     <script>
-      // ambil elemen dan isi tahun saat ini
-      document.getElementById("copyright-year").textContent =
-        new Date().getFullYear();
-    </script>
+      /* ============ DATA MENU ============ */
+      const MENU = [
+        {
+          id: 1,
+          name: "Nasi Goreng Spesial",
+          desc: "Nasi goreng khas dengan telur, ayam suwir, dan acar segar.",
+          price: 35000,
+          category: "Makanan",
+          img: "https://picsum.photos/seed/nasigoreng/500/380",
+        },
+        {
+          id: 2,
+          name: "Mie Goreng Jawa",
+          desc: "Mie goreng gurih dengan bumbu rempah tradisional.",
+          price: 32000,
+          category: "Makanan",
+          img: "https://picsum.photos/seed/miegoreng/500/380",
+        },
+        {
+          id: 3,
+          name: "Ayam Bakar Madu",
+          desc: "Ayam bakar bumbu madu dengan aroma asap yang khas.",
+          price: 45000,
+          category: "Makanan",
+          img: "https://picsum.photos/seed/ayambakar/500/380",
+        },
+        {
+          id: 4,
+          name: "Ayam Geprek Sambal",
+          desc: "Ayam crispy digeprek dengan sambal bawang pedas.",
+          price: 38000,
+          category: "Makanan",
+          img: "https://picsum.photos/seed/ayamgeprek/500/380",
+        },
+        {
+          id: 5,
+          name: "Sate Ayam Kecap",
+          desc: "Sate ayam bakar dengan bumbu kacang dan kecap manis.",
+          price: 40000,
+          category: "Makanan",
+          img: "https://picsum.photos/seed/sateayam/500/380",
+        },
+        {
+          id: 6,
+          name: "Kentang Goreng Keju",
+          desc: "Kentang goreng renyah dengan taburan keju parut.",
+          price: 25000,
+          category: "Snack",
+          img: "https://picsum.photos/seed/kentanggoreng/500/380",
+        },
+        {
+          id: 7,
+          name: "Pisang Goreng Keju",
+          desc: "Pisang goreng crispy dengan keju dan susu kental manis.",
+          price: 22000,
+          category: "Snack",
+          img: "https://picsum.photos/seed/pisanggoreng/500/380",
+        },
+        {
+          id: 8,
+          name: "Roti Bakar Cokelat",
+          desc: "Roti bakar isi cokelat leleh dan mentega premium.",
+          price: 20000,
+          category: "Snack",
+          img: "https://picsum.photos/seed/rotibakar/500/380",
+        },
+        {
+          id: 9,
+          name: "Tahu Crispy",
+          desc: "Tahu goreng renyah disajikan dengan sambal kecap.",
+          price: 18000,
+          category: "Snack",
+          img: "https://picsum.photos/seed/tahucrispy/500/380",
+        },
+        {
+          id: 10,
+          name: "Es Teh Manis",
+          desc: "Teh segar dengan gula aren pilihan, disajikan dingin.",
+          price: 10000,
+          category: "Minuman",
+          img: "https://picsum.photos/seed/esteh/500/380",
+        },
+        {
+          id: 11,
+          name: "Es Jeruk Segar",
+          desc: "Perasan jeruk asli tanpa pengawet, menyegarkan.",
+          price: 12000,
+          category: "Minuman",
+          img: "https://picsum.photos/seed/esjeruk/500/380",
+        },
+        {
+          id: 12,
+          name: "Chocolate Ice",
+          desc: "Cokelat dingin creamy dengan whipped cream lembut.",
+          price: 20000,
+          category: "Minuman",
+          img: "https://picsum.photos/seed/chocolateice/500/380",
+        },
+        {
+          id: 13,
+          name: "Infused Water Lemon",
+          desc: "Air infus lemon segar, cocok menemani udara pegunungan.",
+          price: 12000,
+          category: "Minuman",
+          img: "https://picsum.photos/seed/infusedwater/500/380",
+        },
+        {
+          id: 14,
+          name: "Kopi Hitam Robusta",
+          desc: "Kopi hitam single origin dari kebun lokal pegunungan.",
+          price: 15000,
+          category: "Kopi",
+          img: "https://picsum.photos/seed/kopihitam/500/380",
+        },
+        {
+          id: 15,
+          name: "Kopi Susu Gula Aren",
+          desc: "Perpaduan kopi robusta dan gula aren khas nusantara.",
+          price: 18000,
+          category: "Kopi",
+          img: "https://picsum.photos/seed/kopisusu/500/380",
+        },
+        {
+          id: 16,
+          name: "Matcha Latte",
+          desc: "Matcha premium dipadukan dengan susu creamy segar.",
+          price: 22000,
+          category: "Kopi",
+          img: "https://picsum.photos/seed/matchalatte/500/380",
+        },
+      ];
 
-    <!-- Script Modal Keranjang & Pilih Pembayaran -->
-    <script>
-      function redirectToWhatsApp() {
-        if (cart.length === 0) {
-          alert("Keranjang masih kosong!");
-          return;
-        }
+      /* ============ STATE ============ */
+      let cart = []; // { id, qty }
+      let activeFilter = "Semua";
+      let searchQuery = "";
 
-        const customerName = document
-          .getElementById("customerName")
-          .value.trim();
+      const rupiah = (num) => "Rp " + num.toLocaleString("id-ID");
 
-        const tableNumber = document.getElementById("cartAddress").value.trim();
+      /* ============ RENDER MENU ============ */
+      const menuGrid = document.getElementById("menuGrid");
+      const emptyState = document.getElementById("emptyState");
 
-        const catatan = document.getElementById("cartNote").value.trim();
+      const categoryColor = {
+        Makanan: "bg-primary/10 text-primary",
+        Minuman: "bg-secondary/15 text-secondary",
+        Snack: "bg-accent/15 text-accent",
+        Kopi: "bg-ink/10 text-ink/70",
+      };
 
-        if (!customerName) {
-          alert("Silakan isi nama pemesan.");
-          return;
-        }
-
-        if (!tableNumber) {
-          alert("Silakan isi nomor meja.");
-          return;
-        }
-
-        const noWa = "628888200925";
-
-        let pesan = `*PESANAN BARU*\n\n`;
-
-        pesan += `*Atas Nama* : ${customerName}\n`;
-        pesan += `*Nomor Meja* : ${tableNumber}\n\n`;
-
-        pesan += `*Detail Pesanan*\n`;
-        pesan += `━━━━━━━━━━━━━━━━━━\n`;
-
-        cart.forEach((item, index) => {
-          pesan += `${index + 1}. *${item.name}*\n`;
-          pesan += `   • Jumlah : ${item.qty}\n`;
-          pesan += `   • Harga : Rp ${item.price.toLocaleString("id-ID")}\n`;
-          pesan += `   • Subtotal : Rp ${(item.price * item.qty).toLocaleString(
-            "id-ID",
-          )}\n\n`;
+      function renderMenu() {
+        const filtered = MENU.filter((item) => {
+          const matchCategory =
+            activeFilter === "Semua" || item.category === activeFilter;
+          const matchSearch = item.name
+            .toLowerCase()
+            .includes(searchQuery.toLowerCase());
+          return matchCategory && matchSearch;
         });
 
-        const total = cart.reduce((total, item) => {
-          return total + item.price * item.qty;
-        }, 0);
+        menuGrid.innerHTML = "";
+        emptyState.classList.toggle("hidden", filtered.length > 0);
 
-        pesan += `━━━━━━━━━━━━━━━━━━\n`;
-        pesan += `*TOTAL* : Rp ${total.toLocaleString("id-ID")}\n\n`;
-
-        if (catatan !== "") {
-          pesan += `*Catatan*\n`;
-          pesan += `${catatan}\n\n`;
-        }
-
-        pesan += `Terima kasih \n`;
-        pesan += `Mohon konfirmasi pesanan saya ya.`;
-
-        const url = `https://wa.me/${noWa}?text=${encodeURIComponent(pesan)}`;
-
-        window.open(url, "_blank");
-      }
-    </script>
-
-    <!-- Script Tambah ke Keranjang -->
-    <script>
-      let cart = [];
-
-      const cartModal = document.getElementById("cartModal");
-      const cartItemsContainer = document.getElementById("cartItems");
-      const cartTotal = document.getElementById("cartTotal");
-      const cartCountEl = document.getElementById("cart-count");
-      const cartFooter = document.querySelector(".cart-footer");
-
-      function openCart() {
-        cartModal.style.display = "flex";
-        renderCart();
-      }
-
-      function closeCart() {
-        cartModal.style.display = "none";
-      }
-
-      function renderCart() {
-        cartItemsContainer.innerHTML = "";
-        let total = 0;
-
-        if (cart.length === 0) {
-          cartItemsContainer.innerHTML = `
-        <div style="text-align: center; padding: 20px;">
-          <i class="ri-shopping-cart-line" style="font-size: 48px; color: #aaa;"></i>
-          <p style="margin-top: 10px; font-size: 16px; color: #666;">Maaf, keranjang kamu masih kosong.</p>
+        filtered.forEach((item) => {
+          const card = document.createElement("div");
+          card.className =
+            "menu-card bg-white rounded-2xl overflow-hidden shadow-card border border-primary/5";
+          card.innerHTML = `
+        <div class="relative h-44 overflow-hidden">
+          <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover" loading="lazy">
+          <span class="absolute top-3 left-3 text-[11px] font-semibold px-3 py-1 rounded-full ${categoryColor[item.category]}">${item.category}</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-heading font-semibold text-base text-ink mb-1">${item.name}</h3>
+          <p class="text-xs text-ink/50 leading-relaxed mb-4 min-h-[32px]">${item.desc}</p>
+          <div class="flex items-center justify-between">
+            <span class="font-heading font-bold text-primary">${rupiah(item.price)}</span>
+            <button data-id="${item.id}" class="add-btn bg-primary/10 hover:bg-primary text-primary hover:text-white w-9 h-9 rounded-full flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+            </button>
+          </div>
         </div>
       `;
-          cartFooter.style.display = "none";
-          return;
-        }
-
-        cart.forEach((item, index) => {
-          const itemTotal = item.price * item.qty;
-          total += itemTotal;
-
-          cartItemsContainer.innerHTML += `
-            <div class="cart-item">
-              <div style="flex: 1;">
-                <h4 style="margin: 0 0 4px 0;">${item.name}</h4>
-                <p style="margin: 0; font-size: 14px; color: #555;">Harga: Rp. ${item.price.toLocaleString("id-ID")}</p>
-                <p style="margin: 0; font-size: 14px; color: #555;">Subtotal: Rp. ${itemTotal.toLocaleString("id-ID")}</p>
-              </div>
-              <div class="qty-controls">
-                <button onclick="changeQty(${index}, -1)">-</button>
-                <span>${item.qty}</span>
-                <button onclick="changeQty(${index}, 1)">+</button>
-                <button class="remove-btn" onclick="removeItem(${index})">
-                    <i class="fa-solid fa-trash-can"></i>
-                </button>
-              </div>
-            </div>
-          `;
+          menuGrid.appendChild(card);
         });
 
-        cartTotal.textContent = "Rp. " + total.toLocaleString("id-ID");
-        cartFooter.style.display = "flex";
-      }
-
-      function changeQty(index, delta) {
-        cart[index].qty += delta;
-        if (cart[index].qty <= 0) cart.splice(index, 1);
-        updateCart();
-      }
-
-      function removeItem(index) {
-        cart.splice(index, 1);
-        updateCart();
-      }
-
-      function updateCart() {
-        renderCart();
-        cartCountEl.textContent = cart.length;
-      }
-
-      // Tambah ke keranjang
-      document.querySelectorAll(".add-to-cart-btn").forEach((btn, idx) => {
-        btn.addEventListener("click", () => {
-          const card = btn.closest(".popular__card");
-          const name = card.querySelector("h4").textContent;
-          const price = parseInt(
-            card
-              .querySelector("h3")
-              .textContent.replace("Rp. ", "")
-              .replace(".", ""),
+        document.querySelectorAll(".add-btn").forEach((btn) => {
+          btn.addEventListener("click", () =>
+            addToCart(parseInt(btn.dataset.id), btn),
           );
+        });
+      }
 
-          const existing = cart.find((item) => item.name === name);
-          if (existing) {
-            existing.qty++;
-          } else {
-            cart.push({ name, price, qty: 1 });
-          }
-
-          updateCart();
+      /* ============ FILTER ============ */
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.filter;
+          document.querySelectorAll(".filter-btn").forEach((b) => {
+            b.classList.remove("bg-primary", "text-white", "shadow-card");
+            b.classList.add(
+              "bg-white",
+              "text-ink/70",
+              "border",
+              "border-primary/10",
+            );
+          });
+          btn.classList.remove(
+            "bg-white",
+            "text-ink/70",
+            "border",
+            "border-primary/10",
+          );
+          btn.classList.add("bg-primary", "text-white", "shadow-card");
+          renderMenu();
         });
       });
 
-      // Klik icon cart buat buka modal
+      /* ============ SEARCH ============ */
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderMenu();
+      });
+
+      /* ============ CART LOGIC ============ */
+      function addToCart(id, btnEl) {
+        const existing = cart.find((c) => c.id === id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ id, qty: 1 });
+        }
+        if (btnEl) {
+          btnEl.classList.add("pop-anim");
+          setTimeout(() => btnEl.classList.remove("pop-anim"), 350);
+        }
+        showToast("Menu berhasil ditambahkan");
+        renderCart();
+      }
+
+      function updateQty(id, delta) {
+        const item = cart.find((c) => c.id === id);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+          cart = cart.filter((c) => c.id !== id);
+        }
+        renderCart();
+      }
+
+      function removeItem(id) {
+        cart = cart.filter((c) => c.id !== id);
+        renderCart();
+      }
+
+      function cartTotal() {
+        return cart.reduce((sum, c) => {
+          const menuItem = MENU.find((m) => m.id === c.id);
+          return sum + menuItem.price * c.qty;
+        }, 0);
+      }
+
+      function cartCount() {
+        return cart.reduce((sum, c) => sum + c.qty, 0);
+      }
+
+      const cartItemsWrap = document.getElementById("cartItemsWrap");
+      const cartEmpty = document.getElementById("cartEmpty");
+      const cartBadge = document.getElementById("cartBadge");
+      const cartTotalEl = document.getElementById("cartTotal");
+      const mobileCartBtn = document.getElementById("mobileCartBtn");
+      const mobileCartCount = document.getElementById("mobileCartCount");
+      const mobileCartTotal = document.getElementById("mobileCartTotal");
+
+      function renderCart() {
+        cartItemsWrap.innerHTML = "";
+        const isEmpty = cart.length === 0;
+        cartEmpty.classList.toggle("hidden", !isEmpty);
+        cartItemsWrap.classList.toggle("hidden", isEmpty);
+
+        cart.forEach((c) => {
+          const item = MENU.find((m) => m.id === c.id);
+          const row = document.createElement("div");
+          row.className = "flex gap-3 items-center bg-bgsoft/60 rounded-xl p-3";
+          row.innerHTML = `
+            <img src="${item.img}" class="w-16 h-16 rounded-lg object-cover flex-shrink-0" alt="${item.name}">
+
+            <div class="flex-1 min-w-0">
+              <p class="font-heading font-semibold text-sm truncate">
+                ${item.name}
+              </p>
+
+              <div class="flex items-center gap-2 mt-1">
+                <span class="inline-flex items-center rounded-full bg-primary/10 text-primary px-2 py-0.5 text-[10px] font-medium">
+                  ${item.category}
+                </span>
+              </div>
+
+              <p class="text-primary text-sm font-semibold mt-2">
+                ${rupiah(item.price)}
+              </p>
+
+              <div class="flex items-center gap-2 mt-2">
+                <button data-id="${item.id}" data-action="dec"
+                  class="qty-btn w-6 h-6 rounded-full bg-white border border-primary/20 text-primary flex items-center justify-center text-sm hover:bg-primary hover:text-white transition-colors">
+                  −
+                </button>
+
+                <span class="text-sm font-medium w-4 text-center">${c.qty}</span>
+
+                <button data-id="${item.id}" data-action="inc"
+                  class="qty-btn w-6 h-6 rounded-full bg-white border border-primary/20 text-primary flex items-center justify-center text-sm hover:bg-primary hover:text-white transition-colors">
+                  +
+                </button>
+              </div>
+            </div>
+
+            <button data-id="${item.id}"
+              class="remove-btn text-ink/30 hover:text-red-500 transition-colors flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          `;
+          cartItemsWrap.appendChild(row);
+        });
+
+        document.querySelectorAll(".qty-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = parseInt(btn.dataset.id);
+            updateQty(id, btn.dataset.action === "inc" ? 1 : -1);
+          });
+        });
+        document.querySelectorAll(".remove-btn").forEach((btn) => {
+          btn.addEventListener("click", () =>
+            removeItem(parseInt(btn.dataset.id)),
+          );
+        });
+
+        const total = cartTotal();
+        const count = cartCount();
+        cartTotalEl.textContent = rupiah(total);
+        cartBadge.textContent = count;
+        cartBadge.classList.add("badge-bump");
+        setTimeout(() => cartBadge.classList.remove("badge-bump"), 350);
+
+        mobileCartCount.textContent = `${count} item`;
+        mobileCartTotal.textContent = rupiah(total);
+        mobileCartBtn.classList.toggle("hidden", count === 0);
+      }
+
+      /* ============ DRAWER OPEN/CLOSE ============ */
+      const cartDrawer = document.getElementById("cartDrawer");
+      const cartOverlay = document.getElementById("cartOverlay");
+
+      function openCart() {
+        cartDrawer.classList.remove("translate-x-full");
+        cartOverlay.classList.remove("opacity-0", "pointer-events-none");
+      }
+      function closeCartFn() {
+        cartDrawer.classList.add("translate-x-full");
+        cartOverlay.classList.add("opacity-0", "pointer-events-none");
+      }
+
+      document.getElementById("cartBtn").addEventListener("click", openCart);
       document
-        .querySelector(".nav__btns .btn")
+        .getElementById("mobileCartBtn")
         .addEventListener("click", openCart);
+      document
+        .getElementById("closeCart")
+        .addEventListener("click", closeCartFn);
+      cartOverlay.addEventListener("click", closeCartFn);
+
+      /* ============ TOAST ============ */
+      let toastTimeout;
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        document.getElementById("toastText").textContent = msg;
+        toast.classList.remove(
+          "opacity-0",
+          "-translate-y-4",
+          "pointer-events-none",
+        );
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add(
+            "opacity-0",
+            "-translate-y-4",
+            "pointer-events-none",
+          );
+        }, 2000);
+      }
+
+      /* ============ ORDER / WHATSAPP ============ */
+      const WHATSAPP_NUMBER = "628888200925"; // nomor WhatsApp resto
+
+      document.getElementById("orderBtn").addEventListener("click", () => {
+        const nama = document.getElementById("namaPemesan").value.trim();
+        const meja = document.getElementById("nomorMeja").value.trim();
+        const catatan = document.getElementById("catatan").value.trim();
+
+        if (cart.length === 0) {
+          showToast("Keranjang masih kosong, silakan pilih menu");
+          return;
+        }
+        if (!nama) {
+          showToast("Nama Pemesan wajib diisi");
+          document.getElementById("namaPemesan").focus();
+          return;
+        }
+        if (!meja) {
+          showToast("Nomor Meja wajib diisi");
+          document.getElementById("nomorMeja").focus();
+          return;
+        }
+
+        let pesanan = "";
+        cart.forEach((c, idx) => {
+          const item = MENU.find((m) => m.id === c.id);
+          pesanan += `${idx + 1}. ${item.name} x${c.qty}\n${rupiah(item.price * c.qty)}\n\n`;
+        });
+
+        const message = `
+*PESANAN BARU*
+*Teras Gunung Geulis*
+
+*Atas Nama* : ${nama}
+*Nomor Meja* : ${meja}
+
+*Detail Pesanan*
+━━━━━━━━━━━━━━━━━━
+${pesanan.trim()}
+
+Total: ${rupiah(cartTotal())}
+
+Catatan: 
+${catatan || "-"}
+
+Terima kasih,
+Mohon konfirmasi pesanan saya ya.`;
+
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        window.open(url, "_blank");
+      });
+
+      /* ============ INIT ============ */
+      renderMenu();
+      renderCart();
     </script>
   </body>
 </html>

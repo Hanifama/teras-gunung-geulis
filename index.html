@@ -1,740 +1,1577 @@
 <!doctype html>
-<html lang="en">
+<html lang="id" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- Primary SEO -->
-    <title>
-      Teras Gunung Geulis | Wisata Kuliner dengan Suasana Alam yang Asri
-    </title>
-
+    <title>Teras Gunung Geulis | Nikmati Keindahan Alam dari Ketinggian</title>
     <meta
       name="description"
-      content="Teras Gunung Geulis menghadirkan pengalaman wisata kuliner dengan suasana pegunungan yang sejuk, menu makanan dan minuman lezat, serta tempat yang nyaman untuk keluarga, sahabat, dan acara spesial."
+      content="Teras Gunung Geulis - destinasi wisata alam di Jatinangor dengan panorama city light, spot foto instagramable, dan udara sejuk."
     />
 
-    <meta
-      name="keywords"
-      content="Teras Gunung Geulis, wisata kuliner, cafe alam, restoran keluarga, tempat makan, makanan nusantara, coffee, nongkrong, Gunung Geulis, Sumedang, Bandung"
-    />
-
-    <meta name="author" content="Teras Gunung Geulis" />
-    <meta name="robots" content="index, follow" />
-
-    <!-- Canonical -->
-    <link rel="canonical" href="https://terasgununggeulis.com/" />
-
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    />
-
-    <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content="Teras Gunung Geulis | Wisata Kuliner dengan Suasana Alam"
-    />
-    <meta
-      property="og:description"
-      content="Nikmati makanan lezat, kopi terbaik, dan suasana alam yang menenangkan hanya di Teras Gunung Geulis."
-    />
-    <meta
-      property="og:image"
-      content="https://terasgununggeulis.com/assets/images/og-image.jpg"
-    />
-    <meta property="og:url" content="https://terasgununggeulis.com/" />
-    <meta property="og:site_name" content="Teras Gunung Geulis" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Teras Gunung Geulis" />
-    <meta
-      name="twitter:description"
-      content="Wisata kuliner dengan suasana alam yang nyaman untuk keluarga dan sahabat."
-    />
-    <meta
-      name="twitter:image"
-      content="https://terasgununggeulis.com/assets/images/og-image.jpg"
-    />
-
-    <!-- Favicon -->
-    <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
-
-    <!-- Remix Icon -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="styles.css" />
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#2E7D32",
+              secondary: "#66BB6A",
+              accent: "#F9A825",
+              bgsoft: "#F8FAF7",
+              ink: "#1F2937",
+            },
+            fontFamily: {
+              heading: ["Poppins", "sans-serif"],
+              body: ["Inter", "sans-serif"],
+            },
+            animation: {
+              "fade-up": "fadeUp .8s ease forwards",
+              float: "float 3s ease-in-out infinite",
+            },
+            keyframes: {
+              fadeUp: {
+                "0%": { opacity: 0, transform: "translateY(24px)" },
+                "100%": { opacity: 1, transform: "translateY(0)" },
+              },
+              float: {
+                "0%,100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-8px)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        color: #1f2937;
+        background: #f8faf7;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-heading {
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* Loading screen */
+      #loader {
+        transition:
+          opacity 0.6s ease,
+          visibility 0.6s ease;
+      }
+      #loader.hide {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      /* Reveal on scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Navbar */
+      #navbar {
+        transition:
+          background-color 0.4s ease,
+          box-shadow 0.4s ease,
+          backdrop-filter 0.4s ease;
+      }
+      #navbar.scrolled {
+        background-color: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+      }
+
+      /* Glassmorphism */
+      .glass {
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+
+      /* Image hover zoom */
+      .zoom-wrap {
+        overflow: hidden;
+      }
+      .zoom-wrap img {
+        transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .zoom-wrap:hover img {
+        transform: scale(1.08);
+      }
+
+      /* Custom scrollbar accent */
+      ::selection {
+        background: #66bb6a;
+        color: white;
+      }
+
+      /* Scroll indicator */
+      .mouse {
+        width: 26px;
+        height: 42px;
+        border: 2px solid rgba(255, 255, 255, 0.8);
+        border-radius: 20px;
+        position: relative;
+      }
+      .mouse::before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        width: 4px;
+        height: 8px;
+        background: #fff;
+        border-radius: 2px;
+        transform: translateX(-50%);
+        animation: scrollDot 1.6s infinite;
+      }
+      @keyframes scrollDot {
+        0% {
+          opacity: 1;
+          top: 8px;
+        }
+        100% {
+          opacity: 0;
+          top: 22px;
+        }
+      }
+
+      /* Testimonial slider */
+      .testi-track {
+        transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      /* Accordion */
+      .acc-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+      }
+
+      /* Lightbox */
+      #lightbox {
+        transition: opacity 0.3s ease;
+      }
+
+      /* Back to top */
+      #backToTop {
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      /* WhatsApp pulse */
+      @keyframes waPulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+        }
+        70% {
+          box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+      .wa-btn {
+        animation: waPulse 2.4s infinite;
+      }
+    </style>
   </head>
 
-  <body>
-    <!-- Navbar -->
-    <nav class="navbar">
-      <div class="nav__header">
-        <div class="nav__logo">
-          <a href="#" class="logo">Teras Gunung<span> Geulis</span></a>
-        </div>
-        <div class="nav__menu__btn" id="menu-btn">
-          <i class="ri-menu-3-line"></i>
-        </div>
+  <body class="bg-bgsoft text-ink font-body antialiased">
+    <!-- ===================== LOADING SCREEN ===================== -->
+    <div
+      id="loader"
+      class="fixed inset-0 z-[100] bg-bgsoft flex items-center justify-center"
+    >
+      <div class="flex flex-col items-center gap-4">
+        <div
+          class="w-14 h-14 rounded-full border-4 border-secondary/30 border-t-primary animate-spin"
+        ></div>
+        <p class="font-heading text-sm tracking-[0.3em] text-primary uppercase">
+          Teras Gunung Geulis
+        </p>
       </div>
+    </div>
 
-      <ul class="nav__links" id="nav-links">
-        <li><a href="#home">Beranda</a></li>
-        <li><a href="#categories">Ketegori</a></li>
-        <li><a href="#gallery">Galeri</a></li>
-        <li><a href="/menu.html">Menu Kami</a></li>
-        <li><a href="#contact">Info Pesan</a></li>
-      </ul>
+    <!-- ===================== NAVBAR ===================== -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50">
+      <div
+        class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-20"
+      >
+        <a
+          href="#home"
+          class="flex items-center gap-2 font-heading font-bold text-xl"
+        >
+          <span
+            class="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white text-sm"
+            >TG</span
+          >
+          <span id="brandText" class="text-white transition-colors duration-300"
+            >Teras Gunung Geulis</span
+          >
+        </a>
 
-      <div class="nav__btns">
-        <button class="btn" title="Lihat Keranjang">
-          <i class="ri-shopping-cart-line"></i>
-          <span id="cart-count" class="cart-badge">0</span>
+        <div class="hidden lg:flex items-center gap-9 nav-links">
+          <a
+            href="#home"
+            class="nav-link text-white/90 hover:text-accent transition-colors text-sm font-medium"
+            >Home</a
+          >
+          <a
+            href="#tentang"
+            class="nav-link text-white/90 hover:text-accent transition-colors text-sm font-medium"
+            >Tentang</a
+          >
+          <a
+            href="#galeri"
+            class="nav-link text-white/90 hover:text-accent transition-colors text-sm font-medium"
+            >Galeri</a
+          >
+          <a
+            href="#fasilitas"
+            class="nav-link text-white/90 hover:text-accent transition-colors text-sm font-medium"
+            >Fasilitas</a
+          >
+          <a
+            href="#lokasi"
+            class="nav-link text-white/90 hover:text-accent transition-colors text-sm font-medium"
+            >Lokasi</a
+          >
+          <a
+            href="#kontak"
+            class="nav-link text-white/90 hover:text-accent transition-colors text-sm font-medium"
+            >Kontak</a
+          >
+        </div>
+
+        <a
+          href="#lokasi"
+          class="hidden lg:inline-block bg-primary hover:bg-primary/90 text-white text-sm font-semibold px-6 py-2.5 rounded-full transition-all hover:shadow-lg hover:shadow-primary/30"
+          >Kunjungi</a
+        >
+
+        <button id="menuBtn" class="lg:hidden text-white">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-7 h-7"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
         </button>
       </div>
+
+      <!-- Mobile menu -->
+      <div
+        id="mobileMenu"
+        class="lg:hidden hidden bg-white/95 backdrop-blur-lg px-6 py-6 space-y-4 shadow-lg"
+      >
+        <a href="#home" class="block text-ink font-medium">Home</a>
+        <a href="#tentang" class="block text-ink font-medium">Tentang</a>
+        <a href="#galeri" class="block text-ink font-medium">Galeri</a>
+        <a href="#fasilitas" class="block text-ink font-medium">Fasilitas</a>
+        <a href="#lokasi" class="block text-ink font-medium">Lokasi</a>
+        <a href="#kontak" class="block text-ink font-medium">Kontak</a>
+        <a
+          href="#lokasi"
+          class="block bg-primary text-white text-center font-semibold px-6 py-2.5 rounded-full"
+          >Kunjungi</a
+        >
+      </div>
     </nav>
-    <!-- End Navbar -->
 
-    <!-- Header -->
-    <header id="home" class="section__home">
-      <div class="header__image">
-        <img src="assets/coming-soon.jpg" alt="header" />
-      </div>
-      <div class="header__content">
-        <h1>Selamat Datang di <span>Teras Gunung Geulis</span></h1>
+    <!-- ===================== HERO ===================== -->
+    <section
+      id="home"
+      class="relative h-screen w-full flex items-center justify-center overflow-hidden"
+    >
+      <img
+        src="https://picsum.photos/id/1018/1920/1080"
+        alt="Panorama Teras Gunung Geulis"
+        class="absolute inset-0 w-full h-full object-cover scale-105"
+        id="heroImg"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70"
+      ></div>
 
-        <p class="section__description">
-          Rasakan pengalaman bersantap dengan cita rasa istimewa di tengah
-          suasana alam yang sejuk dan asri. Teras Gunung Geulis menghadirkan
-          aneka hidangan lezat, minuman segar, serta tempat yang nyaman untuk
-          berkumpul bersama keluarga, sahabat, maupun orang terkasih.
+      <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+        <p
+          class="reveal text-accent font-semibold tracking-[0.35em] text-xs md:text-sm uppercase mb-5"
+        >
+          Jatinangor · Sumedang · Jawa Barat
         </p>
-
-        <div class="header__btn">
-          <a href="menu.html" class="btn">Lihat Menu</a>
+        <h1
+          class="reveal font-heading text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6"
+        >
+          Nikmati Keindahan Alam <br class="hidden md:block" />
+          dari Ketinggian
+        </h1>
+        <p
+          class="reveal text-white/85 text-base md:text-lg max-w-2xl mx-auto mb-10"
+        >
+          Teras Gunung Geulis menghadirkan panorama Jatinangor dari atas bukit,
+          udara sejuk, dan gemerlap city light yang memukau saat malam tiba.
+        </p>
+        <div
+          class="reveal flex flex-col sm:flex-row items-center justify-center gap-4"
+        >
+          <a
+            href="#tentang"
+            class="bg-primary hover:bg-primary/90 text-white font-semibold px-8 py-3.5 rounded-full transition-all hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-0.5"
+            >Jelajahi</a
+          >
+          <a
+            href="#galeri"
+            class="glass text-white font-semibold px-8 py-3.5 rounded-full transition-all hover:bg-white/20 hover:-translate-y-0.5"
+            >Lihat Galeri</a
+          >
         </div>
-
-        <ul class="socials">
-          <li>
-            <a href="#"><i class="ri-facebook-fill"></i></a>
-          </li>
-          <li>
-            <a href="#"><i class="ri-twitter-fill"></i></a>
-          </li>
-          <li>
-            <a href="#"><i class="ri-pinterest-line"></i></a>
-          </li>
-          <li>
-            <a href="#"><i class="ri-phone-fill"></i></a>
-          </li>
-        </ul>
       </div>
-    </header>
-    <!-- End Header -->
 
-    <!-- Kategori -->
-    <section class="section__container discover__container" id="categories">
-      <h2 class="section__header">Lagi Laris Banget Nih!</h2>
-      <p class="section__description">
-        Yuk cobain menu favorit yang paling banyak dipesan! Mulai dari jus
-        segar, sushi kekinian, sampai mie pedas yang bikin nagih.
-      </p>
-      <div class="discover__grid">
-        <div class="discover__card">
-          <img src="assets/coming-soon.jpg" alt="Sushi Kekinian" />
-          <div class="discover__card__content">
-            <h4>Still Coffe To Go</h4>
-            <p class="section__description">
-              Berbagai pilihan coffee kekinian dengan rasa nikmat dan aroma yang
-              menggoda. Cocok jadi teman santai, teman kerja, atau penyemangat
-              di setiap harimu. Praktis dibawa ke mana saja, siap menemani
-              setiap momenmu.
+      <div
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10"
+      >
+        <span class="mouse"></span>
+        <span class="text-white/70 text-xs tracking-widest uppercase"
+          >Scroll</span
+        >
+      </div>
+    </section>
+
+    <!-- ===================== TENTANG ===================== -->
+    <section id="tentang" class="py-24 md:py-32 px-6 lg:px-10 bg-bgsoft">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+        <div class="reveal relative">
+          <div
+            class="zoom-wrap rounded-3xl overflow-hidden shadow-2xl shadow-primary/10"
+          >
+            <img
+              src="https://picsum.photos/id/1043/900/1100"
+              alt="Suasana Teras Gunung Geulis"
+              class="w-full h-[480px] md:h-[560px] object-cover"
+            />
+          </div>
+          <div
+            class="absolute -bottom-8 -right-6 md:-right-10 glass rounded-2xl px-6 py-5 shadow-xl"
+          >
+            <div class="flex items-center gap-1 text-accent text-lg">★★★★★</div>
+            <p class="font-heading font-bold text-2xl text-primary mt-1">
+              4.6
+              <span class="text-sm font-medium text-ink/60">/ 90+ ulasan</span>
             </p>
-            <h3>
-              Rp. 15.000 <span><s>Rp. 20.000</s></span>
-            </h3>
-            <div class="discover__card__btn">
-              <button class="btn">Pesan Sekarang</button>
-            </div>
           </div>
         </div>
 
-        <div class="discover__card">
-          <img src="assets/coming-soon.jpg" alt="Mille Crapes" />
-          <div class="discover__card__content">
-            <h4>Aneka Mille Crapes</h4>
-            <p class="section__description">
-              Nikmati kelembutan mille crapes dengan lapisan tipis yang lumer di
-              setiap gigitan. Tersedia dalam berbagai varian rasa favorit yang
-              manis dan menggoda. Cocok untuk teman santai, hadiah spesial, atau
-              penutup hari yang istimewa. Mulai dari Rp. 20.000 aja.
-            </p>
-            <h3>
-              Rp. 20.000 <span><s>Rp. 25.000</s></span>
-            </h3>
-            <div class="discover__card__btn">
-              <button class="btn">Pesan Sekarang</button>
-            </div>
-          </div>
-        </div>
+        <div class="reveal">
+          <p
+            class="text-primary font-semibold tracking-[0.25em] text-xs uppercase mb-4"
+          >
+            Tentang Kami
+          </p>
+          <h2
+            class="font-heading text-3xl md:text-4xl font-bold mb-6 leading-snug"
+          >
+            Tempat Terbaik Menyaksikan Jatinangor dari Ketinggian
+          </h2>
+          <p class="text-ink/70 leading-relaxed mb-5">
+            Berlokasi di Jatiroke, Kecamatan Jatinangor, Kabupaten Sumedang,
+            Teras Gunung Geulis menawarkan pengalaman menikmati panorama kota
+            dari atas bukit dengan udara yang sejuk sepanjang hari.
+          </p>
+          <p class="text-ink/70 leading-relaxed mb-8">
+            Saat malam tiba, gemerlap city light Jatinangor menjadi latar
+            sempurna untuk momen bersantai bersama keluarga maupun teman,
+            dilengkapi berbagai spot foto instagramable di setiap sudutnya.
+          </p>
 
-        <div class="discover__card">
-          <img src="assets/coming-soon.jpg" alt="Mie Jebew" />
-          <div class="discover__card__content">
-            <h4>Jajanan Gokil</h4>
-            <p class="section__description">
-              Kumpulan camilan favorit dengan rasa unik, lezat, dan bikin nagih.
-              Dari yang gurih, pedas, manis, sampai kenyal—semuanya siap nemenin
-              harimu. Cocok buat teman santai, nongkrong, atau ngemil kapan aja!
-            </p>
-            <h3>
-              Rp. 10.000 <span><s>Rp. 20.000</s></span>
-            </h3>
-            <div class="discover__card__btn">
-              <button class="btn">Pesan Sekarang</button>
+          <div class="grid grid-cols-2 gap-5">
+            <div class="flex items-start gap-3">
+              <span
+                class="mt-1 w-2 h-2 rounded-full bg-secondary shrink-0"
+              ></span>
+              <p class="text-sm text-ink/70">Spot foto sangat menarik</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span
+                class="mt-1 w-2 h-2 rounded-full bg-secondary shrink-0"
+              ></span>
+              <p class="text-sm text-ink/70">View kota sangat indah</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span
+                class="mt-1 w-2 h-2 rounded-full bg-secondary shrink-0"
+              ></span>
+              <p class="text-sm text-ink/70">Cocok menikmati sunset</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span
+                class="mt-1 w-2 h-2 rounded-full bg-secondary shrink-0"
+              ></span>
+              <p class="text-sm text-ink/70">Nyaman untuk nongkrong</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span
+                class="mt-1 w-2 h-2 rounded-full bg-secondary shrink-0"
+              ></span>
+              <p class="text-sm text-ink/70">Udara sejuk sepanjang hari</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span
+                class="mt-1 w-2 h-2 rounded-full bg-secondary shrink-0"
+              ></span>
+              <p class="text-sm text-ink/70">Cocok untuk keluarga</p>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <!-- End Kategori -->
 
-    <!-- Gallery -->
-    <section class="section__container gallery__container" id="gallery">
-      <span class="section__subheader">Galeri</span>
-
-      <h2 class="section__header">Suasana & <span>Hidangan Terbaik</span></h2>
-
-      <p class="section__description">
-        Nikmati setiap sudut Teras Gunung Geulis, mulai dari panorama alam,
-        hidangan lezat, hingga momen hangat bersama keluarga dan sahabat.
-      </p>
-
-      <div class="gallery">
-        <div class="gallery__item">
-          <img src="https://picsum.photos/500/700?random=1" alt="" />
+    <!-- ===================== KEUNGGULAN ===================== -->
+    <section id="keunggulan" class="py-24 md:py-32 px-6 lg:px-10 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal text-center max-w-2xl mx-auto mb-16">
+          <p
+            class="text-primary font-semibold tracking-[0.25em] text-xs uppercase mb-4"
+          >
+            Keunggulan
+          </p>
+          <h2 class="font-heading text-3xl md:text-4xl font-bold">
+            Alasan Untuk Berkunjung
+          </h2>
         </div>
 
-        <div class="gallery__item">
-          <img src="https://picsum.photos/500/500?random=2" alt="" />
-        </div>
-
-        <div class="gallery__item">
-          <img src="https://picsum.photos/500/850?random=3" alt="" />
-        </div>
-
-        <div class="gallery__item">
-          <img src="https://picsum.photos/500/650?random=4" alt="" />
-        </div>
-
-        <div class="gallery__item">
-          <img src="https://picsum.photos/500/550?random=5" alt="" />
-        </div>
-
-        <div class="gallery__item">
-          <img src="https://picsum.photos/500/750?random=6" alt="" />
-        </div>
-
-        <div class="gallery__item">
-          <img src="https://picsum.photos/500/600?random=7" alt="" />
-        </div>
-
-        <div class="gallery__item">
-          <img src="https://picsum.photos/500/800?random=8" alt="" />
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <div
+            class="reveal group p-8 rounded-3xl border border-black/5 bg-bgsoft hover:bg-primary hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20"
+          >
+            <div
+              class="w-14 h-14 rounded-2xl bg-primary/10 group-hover:bg-white/15 flex items-center justify-center mb-6 transition-colors"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-7 h-7 text-primary group-hover:text-white transition-colors"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 15l4.5-6 4 5 3-4L21 15M3 19h18"
+                />
+              </svg>
+            </div>
+            <h3
+              class="font-heading font-semibold text-lg mb-2 group-hover:text-white transition-colors"
+            >
+              Pemandangan Alam
+            </h3>
+            <p
+              class="text-sm text-ink/60 group-hover:text-white/80 transition-colors"
+            >
+              Panorama pegunungan dan lembah Jatinangor yang membentang luas.
+            </p>
+          </div>
+          <!-- Card 2 -->
+          <div
+            class="reveal group p-8 rounded-3xl border border-black/5 bg-bgsoft hover:bg-primary hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20"
+          >
+            <div
+              class="w-14 h-14 rounded-2xl bg-primary/10 group-hover:bg-white/15 flex items-center justify-center mb-6 transition-colors"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-7 h-7 text-primary group-hover:text-white transition-colors"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+                />
+                <circle cx="12" cy="13" r="3.5" stroke-width="1.5" />
+              </svg>
+            </div>
+            <h3
+              class="font-heading font-semibold text-lg mb-2 group-hover:text-white transition-colors"
+            >
+              Spot Foto
+            </h3>
+            <p
+              class="text-sm text-ink/60 group-hover:text-white/80 transition-colors"
+            >
+              Beragam spot foto instagramable dengan latar kota dan langit
+              terbuka.
+            </p>
+          </div>
+          <!-- Card 3 -->
+          <div
+            class="reveal group p-8 rounded-3xl border border-black/5 bg-bgsoft hover:bg-primary hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20"
+          >
+            <div
+              class="w-14 h-14 rounded-2xl bg-primary/10 group-hover:bg-white/15 flex items-center justify-center mb-6 transition-colors"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-7 h-7 text-primary group-hover:text-white transition-colors"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 3v2m6.36.64l-1.41 1.41M21 12h-2M6.34 6.05L4.93 4.64M6.34 17.95l-1.41 1.41M4 12H2m9-8a5 5 0 015 5c0 2-1.5 3-2 4H8c-.5-1-2-2-2-4a5 5 0 015-5z"
+                />
+              </svg>
+            </div>
+            <h3
+              class="font-heading font-semibold text-lg mb-2 group-hover:text-white transition-colors"
+            >
+              Udara Sejuk
+            </h3>
+            <p
+              class="text-sm text-ink/60 group-hover:text-white/80 transition-colors"
+            >
+              Kesejukan khas dataran tinggi yang menyegarkan sepanjang
+              kunjungan.
+            </p>
+          </div>
+          <!-- Card 4 -->
+          <div
+            class="reveal group p-8 rounded-3xl border border-black/5 bg-bgsoft hover:bg-primary hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20"
+          >
+            <div
+              class="w-14 h-14 rounded-2xl bg-primary/10 group-hover:bg-white/15 flex items-center justify-center mb-6 transition-colors"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-7 h-7 text-primary group-hover:text-white transition-colors"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 21c-4.97 0-9-4-9-8 0-3 2-5 4-7 0 2 1 3 2 3 0-3 1-5 3-7 1 3 3 5 4 7 1 1 2 3 2 4 0 4-4.03 8-9 8z"
+                />
+              </svg>
+            </div>
+            <h3
+              class="font-heading font-semibold text-lg mb-2 group-hover:text-white transition-colors"
+            >
+              City Light
+            </h3>
+            <p
+              class="text-sm text-ink/60 group-hover:text-white/80 transition-colors"
+            >
+              Gemerlap lampu kota Jatinangor yang memukau begitu malam tiba.
+            </p>
+          </div>
+          <!-- Card 5 -->
+          <div
+            class="reveal group p-8 rounded-3xl border border-black/5 bg-bgsoft hover:bg-primary hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20"
+          >
+            <div
+              class="w-14 h-14 rounded-2xl bg-primary/10 group-hover:bg-white/15 flex items-center justify-center mb-6 transition-colors"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-7 h-7 text-primary group-hover:text-white transition-colors"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4 20h16M6 20V10l6-4 6 4v10M10 20v-6h4v6"
+                />
+              </svg>
+            </div>
+            <h3
+              class="font-heading font-semibold text-lg mb-2 group-hover:text-white transition-colors"
+            >
+              Area Bersantai
+            </h3>
+            <p
+              class="text-sm text-ink/60 group-hover:text-white/80 transition-colors"
+            >
+              Gazebo dan area duduk yang nyaman untuk bersantai berlama-lama.
+            </p>
+          </div>
+          <!-- Card 6 -->
+          <div
+            class="reveal group p-8 rounded-3xl border border-black/5 bg-bgsoft hover:bg-primary hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20"
+          >
+            <div
+              class="w-14 h-14 rounded-2xl bg-primary/10 group-hover:bg-white/15 flex items-center justify-center mb-6 transition-colors"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-7 h-7 text-primary group-hover:text-white transition-colors"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-2.13a4 4 0 100-8 4 4 0 000 8zm6 0a4 4 0 100-8"
+                />
+              </svg>
+            </div>
+            <h3
+              class="font-heading font-semibold text-lg mb-2 group-hover:text-white transition-colors"
+            >
+              Family Friendly
+            </h3>
+            <p
+              class="text-sm text-ink/60 group-hover:text-white/80 transition-colors"
+            >
+              Suasana ramah dan nyaman untuk dinikmati bersama seluruh keluarga.
+            </p>
+          </div>
         </div>
       </div>
     </section>
-    <!-- End Gallery -->
 
-    <!-- Menu -->
-    <section class="section__container popular__container" id="menu">
-      <h2 class="section__header">Menu Favorit Kami</h2>
-      <div class="popular__grid">
-        <div class="popular__card">
-          <img src="assets/coming_soon-removebg.png" alt="Mille Crapes" />
-          <div class="popular__card__content">
-            <h4>Coming Soon 1</h4>
-            <h3>Rp. 20.000</h3>
-            <button class="add-to-cart-btn">
-              <i class="ri-shopping-cart-2-line"></i> Masukan Keranjang
-            </button>
-          </div>
+    <!-- ===================== GALERI ===================== -->
+    <section id="galeri" class="py-24 md:py-32 px-6 lg:px-10 bg-bgsoft">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal text-center max-w-2xl mx-auto mb-16">
+          <p
+            class="text-primary font-semibold tracking-[0.25em] text-xs uppercase mb-4"
+          >
+            Galeri
+          </p>
+          <h2 class="font-heading text-3xl md:text-4xl font-bold">
+            Momen di Teras Gunung Geulis
+          </h2>
         </div>
 
-        <div class="popular__card">
-          <img src="assets/coming_soon-removebg.png" alt="Mille Crapes" />
-          <div class="popular__card__content">
-            <h4>Coming Soon 2</h4>
-            <h3>Rp. 20.000</h3>
-            <button class="add-to-cart-btn">
-              <i class="ri-shopping-cart-2-line"></i> Masukan Keranjang
-            </button>
-          </div>
+        <div
+          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5"
+          id="galleryGrid"
+        >
+          <!-- gallery images injected/rendered here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div
+      id="lightbox"
+      class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/90 px-6"
+    >
+      <button
+        id="lightboxClose"
+        class="absolute top-6 right-6 text-white/80 hover:text-white text-3xl"
+      >
+        &times;
+      </button>
+      <button
+        id="lightboxPrev"
+        class="absolute left-4 md:left-10 text-white/70 hover:text-white text-4xl"
+      >
+        &#10094;
+      </button>
+      <img
+        id="lightboxImg"
+        src=""
+        alt="Galeri"
+        class="max-h-[80vh] max-w-full rounded-xl shadow-2xl"
+      />
+      <button
+        id="lightboxNext"
+        class="absolute right-4 md:right-10 text-white/70 hover:text-white text-4xl"
+      >
+        &#10095;
+      </button>
+    </div>
+
+    <!-- ===================== STATISTIK ===================== -->
+    <section
+      class="py-20 md:py-24 px-6 lg:px-10 bg-primary relative overflow-hidden"
+    >
+      <div
+        class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_20%_20%,white,transparent_35%)]"
+      ></div>
+      <div
+        class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-10 text-center relative z-10"
+      >
+        <div class="reveal">
+          <p class="font-heading text-4xl md:text-5xl font-bold text-white">
+            <span class="counter" data-target="90">0</span>+
+          </p>
+          <p class="text-white/70 text-sm mt-2 tracking-wide uppercase">
+            Review
+          </p>
+        </div>
+        <div class="reveal">
+          <p class="font-heading text-4xl md:text-5xl font-bold text-white">
+            <span class="counter" data-target="4.6" data-decimal="1">0</span>
+          </p>
+          <p class="text-white/70 text-sm mt-2 tracking-wide uppercase">
+            Rating
+          </p>
+        </div>
+        <div class="reveal">
+          <p class="font-heading text-4xl md:text-5xl font-bold text-white">
+            <span class="counter" data-target="1000">0</span>+
+          </p>
+          <p class="text-white/70 text-sm mt-2 tracking-wide uppercase">
+            Pengunjung
+          </p>
+        </div>
+        <div class="reveal">
+          <p class="font-heading text-4xl md:text-5xl font-bold text-white">
+            <span class="counter" data-target="8">0</span>+
+          </p>
+          <p class="text-white/70 text-sm mt-2 tracking-wide uppercase">
+            Spot Foto
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FASILITAS ===================== -->
+    <section id="fasilitas" class="py-24 md:py-32 px-6 lg:px-10 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal text-center max-w-2xl mx-auto mb-16">
+          <p
+            class="text-primary font-semibold tracking-[0.25em] text-xs uppercase mb-4"
+          >
+            Fasilitas
+          </p>
+          <h2 class="font-heading text-3xl md:text-4xl font-bold">
+            Fasilitas Lengkap Untuk Kenyamanan Anda
+          </h2>
         </div>
 
-        <div class="popular__card">
-          <img src="assets/coming_soon-removebg.png" alt="Mille Crapes" />
-          <div class="popular__card__content">
-            <h4>Coming Soon 3</h4>
-            <h3>Rp. 20.000</h3>
-            <button class="add-to-cart-btn">
-              <i class="ri-shopping-cart-2-line"></i> Masukan Keranjang
-            </button>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
+          <div
+            class="reveal flex flex-col items-center gap-3 p-6 rounded-2xl bg-bgsoft hover:bg-secondary/10 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-9 h-9 text-primary"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"
+              />
+            </svg>
+            <p class="text-sm font-medium text-center">Mushola</p>
+          </div>
+          <div
+            class="reveal flex flex-col items-center gap-3 p-6 rounded-2xl bg-bgsoft hover:bg-secondary/10 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-9 h-9 text-primary"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M7 21V9a4 4 0 118 0v12M4 21h16"
+              />
+            </svg>
+            <p class="text-sm font-medium text-center">Toilet</p>
+          </div>
+          <div
+            class="reveal flex flex-col items-center gap-3 p-6 rounded-2xl bg-bgsoft hover:bg-secondary/10 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-9 h-9 text-primary"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 20h16M6 20V10l6-4 6 4v10M10 20v-6h4v6"
+              />
+            </svg>
+            <p class="text-sm font-medium text-center">Gazebo</p>
+          </div>
+          <div
+            class="reveal flex flex-col items-center gap-3 p-6 rounded-2xl bg-bgsoft hover:bg-secondary/10 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-9 h-9 text-primary"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 9l1-5h16l1 5M3 9v10h18V9M3 9h18M8 13h.01M12 13h.01M16 13h.01"
+              />
+            </svg>
+            <p class="text-sm font-medium text-center">Warung</p>
+          </div>
+          <div
+            class="reveal flex flex-col items-center gap-3 p-6 rounded-2xl bg-bgsoft hover:bg-secondary/10 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-9 h-9 text-primary"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 19h16M7 19v-6a2 2 0 012-2h6a2 2 0 012 2v6M9 11V7a1 1 0 011-1h4a1 1 0 011 1v4"
+              />
+            </svg>
+            <p class="text-sm font-medium text-center">Area Duduk</p>
+          </div>
+          <div
+            class="reveal flex flex-col items-center gap-3 p-6 rounded-2xl bg-bgsoft hover:bg-secondary/10 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-9 h-9 text-primary"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M8 17h8m-9-4h10l1.5-6h-13L7 13zM6 21a1 1 0 100-2 1 1 0 000 2zm12 0a1 1 0 100-2 1 1 0 000 2z"
+              />
+            </svg>
+            <p class="text-sm font-medium text-center">Parkir</p>
           </div>
         </div>
       </div>
     </section>
-    <!-- End Menu -->
 
-    <!-- Banner -->
-    <section class="banner">
-      <div class="banner__image"></div>
-
-      <div class="banner__content">
-        <span class="section__subheader">Kenapa Memilih Kami?</span>
-
-        <h2 class="section__header">
-          Lebih dari Sekadar <span>Tempat Makan</span>
+    <!-- ===================== TESTIMONI ===================== -->
+    <section class="py-24 md:py-32 px-6 lg:px-10 bg-bgsoft overflow-hidden">
+      <div class="max-w-4xl mx-auto text-center mb-16 reveal">
+        <p
+          class="text-primary font-semibold tracking-[0.25em] text-xs uppercase mb-4"
+        >
+          Testimoni
+        </p>
+        <h2 class="font-heading text-3xl md:text-4xl font-bold">
+          Apa Kata Pengunjung
         </h2>
+      </div>
 
-        <p class="section__description">
-          Teras Gunung Geulis menghadirkan perpaduan cita rasa, suasana alam
-          yang asri, dan pelayanan yang hangat. Tempat terbaik untuk menikmati
-          momen bersama keluarga, sahabat, maupun orang terkasih.
-        </p>
-
-        <div class="banner__flex">
-          <div class="banner__card">
-            <div class="banner__icon">
-              <i class="fa-solid fa-mountain-sun"></i>
+      <div class="max-w-3xl mx-auto reveal">
+        <div class="relative overflow-hidden">
+          <div id="testiTrack" class="testi-track flex">
+            <div class="w-full shrink-0 px-4">
+              <div
+                class="glass bg-white/70 rounded-3xl p-10 text-center shadow-lg"
+              >
+                <div class="text-accent text-xl mb-4">★★★★★</div>
+                <p class="text-ink/70 italic mb-6">
+                  "View kotanya indah banget, apalagi pas malam hari city
+                  light-nya bikin betah lama-lama."
+                </p>
+                <p class="font-heading font-semibold">Dinda A.</p>
+                <p class="text-xs text-ink/50">Pengunjung Jatinangor</p>
+              </div>
             </div>
-            <h4>Suasana Asri</h4>
-          </div>
-
-          <div class="banner__card">
-            <div class="banner__icon">
-              <i class="fa-solid fa-utensils"></i>
+            <div class="w-full shrink-0 px-4">
+              <div
+                class="glass bg-white/70 rounded-3xl p-10 text-center shadow-lg"
+              >
+                <div class="text-accent text-xl mb-4">★★★★★</div>
+                <p class="text-ink/70 italic mb-6">
+                  "Spot fotonya banyak dan estetik, cocok banget buat konten.
+                  Udaranya juga sejuk."
+                </p>
+                <p class="font-heading font-semibold">Rizky P.</p>
+                <p class="text-xs text-ink/50">Pengunjung Bandung</p>
+              </div>
             </div>
-            <h4>Hidangan Berkualitas</h4>
-          </div>
-
-          <div class="banner__card">
-            <div class="banner__icon">
-              <i class="fa-solid fa-handshake-angle"></i>
+            <div class="w-full shrink-0 px-4">
+              <div
+                class="glass bg-white/70 rounded-3xl p-10 text-center shadow-lg"
+              >
+                <div class="text-accent text-xl mb-4">★★★★★</div>
+                <p class="text-ink/70 italic mb-6">
+                  "Tempatnya nyaman buat nongkrong bareng keluarga, sunset-nya
+                  juga cantik banget."
+                </p>
+                <p class="font-heading font-semibold">Sarah M.</p>
+                <p class="text-xs text-ink/50">Pengunjung Sumedang</p>
+              </div>
             </div>
-            <h4>Pelayanan Ramah</h4>
           </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 mt-8">
+          <button
+            class="testiDot w-2.5 h-2.5 rounded-full bg-primary transition-all"
+            data-idx="0"
+          ></button>
+          <button
+            class="testiDot w-2.5 h-2.5 rounded-full bg-primary/30 transition-all"
+            data-idx="1"
+          ></button>
+          <button
+            class="testiDot w-2.5 h-2.5 rounded-full bg-primary/30 transition-all"
+            data-idx="2"
+          ></button>
         </div>
       </div>
     </section>
-    <!-- End Banner -->
 
-    <!-- Cara Pesan -->
-    <section class="section__home" id="contact">
-      <div class="subscribe__content">
-        <span class="section__subheader">Cara Pesan Menu</span>
-
-        <h2 class="section__header">
-          Pesan dalam <span>4 Langkah Mudah</span>
-        </h2>
-
-        <p class="section__description">
-          Nikmati hidangan favoritmu dengan proses pemesanan yang cepat,
-          praktis, dan langsung terhubung ke WhatsApp kami.
-        </p>
-
-        <div class="order__timeline">
-          <div class="timeline__item">
-            <div class="timeline__number">01</div>
-            <div class="timeline__content">
-              <h3>Pilih Menu</h3>
-              <p>
-                Jelajahi berbagai pilihan makanan dan minuman, lalu tambahkan ke
-                keranjang sesuai selera.
-              </p>
-            </div>
-          </div>
-
-          <div class="timeline__item">
-            <div class="timeline__number">02</div>
-            <div class="timeline__content">
-              <h3>Isi Data</h3>
-              <p>
-                Masukkan nama pemesan dan nomor meja agar pesanan mudah kami
-                identifikasi.
-              </p>
-            </div>
-          </div>
-
-          <div class="timeline__item">
-            <div class="timeline__number">03</div>
-            <div class="timeline__content">
-              <h3>Kirim ke WhatsApp</h3>
-              <p>
-                Klik tombol <strong>Pesan Sekarang</strong>, kemudian pesanan
-                akan otomatis dikirim ke WhatsApp Teras Gunung Geulis.
-              </p>
-            </div>
-          </div>
-
-          <div class="timeline__item">
-            <div class="timeline__number">04</div>
-            <div class="timeline__content">
-              <h3>Pesanan Diproses</h3>
-              <p>
-                Tim kami akan segera menyiapkan pesanan dan mengantarkannya ke
-                meja Anda.
-              </p>
-            </div>
+    <!-- ===================== LOKASI ===================== -->
+    <section id="lokasi" class="py-24 md:py-32 px-6 lg:px-10 bg-white">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <div
+          class="reveal rounded-3xl overflow-hidden shadow-xl h-[380px] md:h-[440px] bg-secondary/10 flex items-center justify-center relative"
+        >
+          <div
+            class="absolute inset-0 bg-[linear-gradient(135deg,#66BB6A22,transparent)]"
+          ></div>
+          <div class="text-center relative z-10">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-14 h-14 text-primary mx-auto mb-3"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+              />
+              <circle cx="12" cy="11" r="3" stroke-width="1.5" />
+            </svg>
+            <p class="text-ink/50 text-sm">Peta Lokasi — Google Maps</p>
           </div>
         </div>
 
-        <div class="order__button">
-          <a href="menu.html" class="btn__order">
-            Lihat Menu
-            <i class="ri-arrow-right-line"></i>
+        <div class="reveal">
+          <p
+            class="text-primary font-semibold tracking-[0.25em] text-xs uppercase mb-4"
+          >
+            Lokasi
+          </p>
+          <h2 class="font-heading text-3xl md:text-4xl font-bold mb-6">
+            Mudah Dijangkau, Dekat dari Pusat Jatinangor
+          </h2>
+          <p class="text-ink/70 leading-relaxed mb-8">
+            Jl. Teras Gunung Geulis, Jatiroke, Kecamatan Jatinangor, Kabupaten
+            Sumedang, Jawa Barat.
+          </p>
+
+          <div class="space-y-4 mb-8">
+            <div class="flex items-center gap-3">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5 text-primary shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              <p class="text-sm text-ink/70">
+                Buka setiap hari, 06.00 – 22.00 WIB
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5 text-primary shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-2.13a4 4 0 100-8 4 4 0 000 8z"
+                />
+              </svg>
+              <p class="text-sm text-ink/70">
+                15 menit dari kampus Unpad Jatinangor
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="https://maps.google.com"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white font-semibold px-7 py-3.5 rounded-full transition-all hover:shadow-lg hover:shadow-primary/30"
+          >
+            Buka di Google Maps
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
+            </svg>
           </a>
         </div>
       </div>
     </section>
-    <!-- End Cara Pesan -->
 
-    <!-- Footer -->
-    <footer>
-      <div class="section__container footer__container">
-        <div class="footer__col">
-          <a href="#" class="logo">Teras Gunung<span> Geulis</span></a>
+    <!-- ===================== FAQ ===================== -->
+    <section class="py-24 md:py-32 px-6 lg:px-10 bg-bgsoft">
+      <div class="max-w-3xl mx-auto">
+        <div class="reveal text-center mb-16">
+          <p
+            class="text-primary font-semibold tracking-[0.25em] text-xs uppercase mb-4"
+          >
+            FAQ
+          </p>
+          <h2 class="font-heading text-3xl md:text-4xl font-bold">
+            Pertanyaan Umum
+          </h2>
         </div>
-        <div class="footer__col">
-          <ul class="footer__links">
-            <li><a href="#home">Beranda</a></li>
-            <li><a href="#menu">Menu Kami</a></li>
-            <li><a href="#categories">Kategori</a></li>
-            <li><a href="#contact">Info Pesan</a></li>
-          </ul>
-        </div>
-        <div class="footer__col">
-          <ul class="socials">
-            <li>
-              <a href="#"><i class="ri-facebook-fill"></i></a>
-            </li>
-            <li>
-              <a href="#"><i class="ri-twitter-fill"></i></a>
-            </li>
-            <li>
-              <a href="#"><i class="ri-pinterest-line"></i></a>
-            </li>
-            <li>
-              <a href="#"><i class="ri-phone-fill"></i></a>
-            </li>
-          </ul>
+
+        <div class="space-y-4" id="faqList">
+          <div
+            class="reveal faq-item bg-white rounded-2xl overflow-hidden border border-black/5"
+          >
+            <button
+              class="faq-btn w-full flex items-center justify-between text-left px-6 py-5 font-heading font-medium"
+            >
+              Berapa harga tiket masuk Teras Gunung Geulis?
+              <svg
+                class="faq-icon w-5 h-5 text-primary transition-transform"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </button>
+            <div class="acc-content px-6 text-sm text-ink/60">
+              <p class="pb-5">
+                Tiket masuk terjangkau dengan biaya tambahan untuk parkir
+                kendaraan. Harga dapat berubah sewaktu-waktu, silakan cek info
+                terbaru di lokasi.
+              </p>
+            </div>
+          </div>
+          <div
+            class="reveal faq-item bg-white rounded-2xl overflow-hidden border border-black/5"
+          >
+            <button
+              class="faq-btn w-full flex items-center justify-between text-left px-6 py-5 font-heading font-medium"
+            >
+              Jam berapa waktu terbaik untuk melihat city light?
+              <svg
+                class="faq-icon w-5 h-5 text-primary transition-transform"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </button>
+            <div class="acc-content px-6 text-sm text-ink/60">
+              <p class="pb-5">
+                Waktu terbaik adalah menjelang matahari terbenam hingga pukul
+                20.00 WIB, saat langit mulai gelap dan lampu kota mulai menyala.
+              </p>
+            </div>
+          </div>
+          <div
+            class="reveal faq-item bg-white rounded-2xl overflow-hidden border border-black/5"
+          >
+            <button
+              class="faq-btn w-full flex items-center justify-between text-left px-6 py-5 font-heading font-medium"
+            >
+              Apakah tersedia area parkir yang luas?
+              <svg
+                class="faq-icon w-5 h-5 text-primary transition-transform"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </button>
+            <div class="acc-content px-6 text-sm text-ink/60">
+              <p class="pb-5">
+                Ya, tersedia area parkir yang cukup luas untuk kendaraan roda
+                dua maupun roda empat.
+              </p>
+            </div>
+          </div>
+          <div
+            class="reveal faq-item bg-white rounded-2xl overflow-hidden border border-black/5"
+          >
+            <button
+              class="faq-btn w-full flex items-center justify-between text-left px-6 py-5 font-heading font-medium"
+            >
+              Apakah cocok untuk dikunjungi bersama anak-anak?
+              <svg
+                class="faq-icon w-5 h-5 text-primary transition-transform"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </button>
+            <div class="acc-content px-6 text-sm text-ink/60">
+              <p class="pb-5">
+                Sangat cocok. Area duduk dan gazebo yang nyaman membuat tempat
+                ini ramah untuk kunjungan keluarga.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="footer__bar">
-        © <span id="copyright-year"></span>
-        Teras Gunung Geulis. Seluruh Hak Cipta Dilindungi.
+    </section>
+
+    <!-- ===================== KONTAK / CTA ===================== -->
+    <section
+      id="kontak"
+      class="py-24 md:py-28 px-6 lg:px-10 bg-primary relative overflow-hidden"
+    >
+      <div
+        class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_80%_50%,white,transparent_40%)]"
+      ></div>
+      <div class="max-w-4xl mx-auto text-center relative z-10 reveal">
+        <h2 class="font-heading text-3xl md:text-4xl font-bold text-white mb-5">
+          Siap Menikmati Panorama Jatinangor?
+        </h2>
+        <p class="text-white/75 max-w-xl mx-auto mb-10">
+          Ajak keluarga atau teman terdekat dan rasakan langsung keindahan Teras
+          Gunung Geulis.
+        </p>
+        <a
+          href="https://wa.me/6281234567890"
+          target="_blank"
+          rel="noopener"
+          class="inline-block bg-white text-primary font-semibold px-9 py-4 rounded-full hover:bg-accent hover:text-white transition-all hover:shadow-xl hover:-translate-y-0.5"
+          >Hubungi Kami</a
+        >
+      </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-[#14251a] text-white/70 pt-20 pb-8 px-6 lg:px-10">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-14">
+        <div>
+          <a
+            href="#home"
+            class="flex items-center gap-2 font-heading font-bold text-xl text-white mb-4"
+          >
+            <span
+              class="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-sm"
+              >TG</span
+            >
+            Teras Gunung Geulis
+          </a>
+          <p class="text-sm leading-relaxed">
+            Destinasi wisata alam dengan panorama kota terbaik di Jatinangor.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-heading font-semibold text-white mb-4">Menu</h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="#tentang" class="hover:text-accent transition-colors"
+                >Tentang</a
+              >
+            </li>
+            <li>
+              <a href="#galeri" class="hover:text-accent transition-colors"
+                >Galeri</a
+              >
+            </li>
+            <li>
+              <a href="#fasilitas" class="hover:text-accent transition-colors"
+                >Fasilitas</a
+              >
+            </li>
+            <li>
+              <a href="#lokasi" class="hover:text-accent transition-colors"
+                >Lokasi</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-heading font-semibold text-white mb-4">Alamat</h4>
+          <p class="text-sm leading-relaxed">
+            Jatiroke, Kecamatan Jatinangor,<br />Kabupaten Sumedang, Jawa Barat
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-heading font-semibold text-white mb-4">Ikuti Kami</h4>
+          <a
+            href="#"
+            class="inline-flex items-center gap-2 text-sm hover:text-accent transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-5 h-5"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 2.2c3.2 0 3.6 0 4.9.07 3.3.15 4.8 1.7 4.95 4.95.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.15 3.25-1.65 4.8-4.95 4.95-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-3.3-.15-4.8-1.7-4.95-4.95-.06-1.3-.07-1.7-.07-4.9s0-3.6.07-4.9C2.27 3.97 3.77 2.42 7.1 2.27 8.4 2.2 8.8 2.2 12 2.2zm0 3.4a6.4 6.4 0 100 12.8 6.4 6.4 0 000-12.8zm0 10.55a4.15 4.15 0 110-8.3 4.15 4.15 0 010 8.3zm6.65-10.8a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"
+              />
+            </svg>
+            @terasgununggeulis
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="max-w-7xl mx-auto border-t border-white/10 pt-6 text-center text-xs text-white/40"
+      >
+        &copy; <span id="year"></span> Teras Gunung Geulis. Seluruh hak cipta
+        dilindungi.
       </div>
     </footer>
-    <!-- End Footer -->
 
-    <!-- Modal Keranjang -->
-    <div class="cart-modal" id="cartModal">
-      <div class="cart-content">
-        <h3>
-          <i class="fa-solid fa-cart-shopping"></i>
-          Keranjang Kamu
-        </h3>
+    <!-- Floating WhatsApp -->
+    <a
+      href="https://wa.me/6281234567890"
+      target="_blank"
+      rel="noopener"
+      class="wa-btn fixed bottom-6 left-6 z-40 w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="w-7 h-7 text-white"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M20.5 3.5A11 11 0 003.9 17.4L2 22l4.75-1.85A11 11 0 1020.5 3.5zM12 20.1a8.1 8.1 0 01-4.13-1.13l-.3-.18-3 .95.97-2.9-.2-.3A8.1 8.1 0 1112 20.1zm4.4-6.1c-.24-.12-1.4-.7-1.62-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1-.37-1.9-1.18-.7-.62-1.18-1.4-1.32-1.64-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.4-.57 1.6-1.12.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.46-.28z"
+        />
+      </svg>
+    </a>
 
-        <div id="cartItems"></div>
+    <!-- Back to top -->
+    <button
+      id="backToTop"
+      class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg opacity-0 pointer-events-none hover:bg-primary/90"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="w-5 h-5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M5 15l7-7 7 7"
+        />
+      </svg>
+    </button>
 
-        <div class="cart-footer" style="display: none">
-          <strong>
-            <i class="fa-solid fa-wallet"></i>
-            Total:
-            <span id="cartTotal">Rp. 0</span>
-          </strong>
-
-          <!-- Nama Pemesan -->
-          <div style="position: relative; margin-top: 12px">
-            <i
-              class="fa-solid fa-user"
-              style="
-                position: absolute;
-                left: 12px;
-                top: 50%;
-                transform: translateY(-50%);
-                color: #888;
-              "
-            ></i>
-
-            <input
-              id="customerName"
-              type="text"
-              placeholder="Pesanan Atas Nama"
-              style="
-                width: 100%;
-                padding: 10px 10px 10px 40px;
-                border-radius: 6px;
-                border: 1px solid #ddd;
-              "
-            />
-          </div>
-
-          <!-- Nomor Meja -->
-          <div style="position: relative; margin-top: 10px">
-            <i
-              class="fa-solid fa-chair"
-              style="
-                position: absolute;
-                left: 12px;
-                top: 50%;
-                transform: translateY(-50%);
-                color: #888;
-              "
-            ></i>
-
-            <input
-              id="cartAddress"
-              type="text"
-              placeholder="Nomor Meja"
-              style="
-                width: 100%;
-                padding: 10px 10px 10px 40px;
-                border-radius: 6px;
-                border: 1px solid #ddd;
-              "
-            />
-          </div>
-
-          <!-- Catatan -->
-          <div style="position: relative; margin-top: 10px">
-            <i
-              class="fa-solid fa-note-sticky"
-              style="position: absolute; left: 12px; top: 16px; color: #888"
-            ></i>
-
-            <textarea
-              id="cartNote"
-              placeholder="Catatan (opsional) - contoh: Kopi Susu Less sugar"
-              style="
-                width: 100%;
-                height: 90px;
-                padding: 10px 10px 10px 40px;
-                border-radius: 6px;
-                border: 1px solid #ddd;
-                resize: vertical;
-              "
-            ></textarea>
-          </div>
-
-          <!-- Tombol Pesan -->
-          <button
-            onclick="redirectToWhatsApp()"
-            class="checkout-btn"
-            style="margin-top: 15px"
-          >
-            <i class="fa-brands fa-whatsapp"></i>
-            Pesan Sekarang
-          </button>
-        </div>
-
-        <button onclick="closeCart()" class="close-cart">
-          <i class="fa-solid fa-xmark"></i>
-          Tutup
-        </button>
-      </div>
-    </div>
-    <!-- End Modal Keranjang -->
-
-    <!-- Script Scrool -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-
-    <!-- Script Animasi & Mobile navbar -->
-    <script src="main.js"></script>
-
-    <!-- Script Footer Tahun -->
     <script>
-      // ambil elemen dan isi tahun saat ini
-      document.getElementById("copyright-year").textContent =
-        new Date().getFullYear();
-    </script>
+      /* ---------- Loader ---------- */
+      window.addEventListener("load", () => {
+        const loader = document.getElementById("loader");
+        setTimeout(() => loader.classList.add("hide"), 350);
+      });
 
-    <!-- Script Modal Keranjang & Pilih Pembayaran -->
-    <script>
-      function redirectToWhatsApp() {
-        if (cart.length === 0) {
-          alert("Keranjang masih kosong!");
-          return;
+      /* ---------- Year ---------- */
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      /* ---------- Navbar scroll effect ---------- */
+      const navbar = document.getElementById("navbar");
+      const brandText = document.getElementById("brandText");
+      const navLinks = document.querySelectorAll(".nav-link");
+      function onScrollNav() {
+        if (window.scrollY > 60) {
+          navbar.classList.add("scrolled");
+          brandText.classList.remove("text-white");
+          brandText.classList.add("text-primary");
+          navLinks.forEach((l) => {
+            l.classList.remove("text-white/90");
+            l.classList.add("text-ink/80");
+          });
+        } else {
+          navbar.classList.remove("scrolled");
+          brandText.classList.add("text-white");
+          brandText.classList.remove("text-primary");
+          navLinks.forEach((l) => {
+            l.classList.add("text-white/90");
+            l.classList.remove("text-ink/80");
+          });
         }
+      }
+      window.addEventListener("scroll", onScrollNav);
+      onScrollNav();
 
-        const customerName = document
-          .getElementById("customerName")
-          .value.trim();
+      /* ---------- Mobile menu ---------- */
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      menuBtn.addEventListener("click", () =>
+        mobileMenu.classList.toggle("hidden"),
+      );
+      mobileMenu
+        .querySelectorAll("a")
+        .forEach((a) =>
+          a.addEventListener("click", () => mobileMenu.classList.add("hidden")),
+        );
 
-        const tableNumber = document.getElementById("cartAddress").value.trim();
+      /* ---------- Reveal on scroll ---------- */
+      const revealEls = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
 
-        const catatan = document.getElementById("cartNote").value.trim();
+      /* ---------- Gallery (12 dummy photos) + Lightbox ---------- */
+      const galleryIds = [
+        1015, 1016, 1018, 1021, 1024, 1035, 1043, 1044, 1050, 1053, 1057, 1060,
+      ];
+      const galleryGrid = document.getElementById("galleryGrid");
+      galleryIds.forEach((id, i) => {
+        const wrap = document.createElement("div");
+        wrap.className =
+          "reveal zoom-wrap rounded-2xl cursor-pointer aspect-square " +
+          (i % 5 === 0 ? "md:col-span-2 md:row-span-2" : "");
+        wrap.innerHTML = `<img src="https://picsum.photos/id/${id}/700/700" data-idx="${i}" alt="Galeri Teras Gunung Geulis ${i + 1}" class="w-full h-full object-cover">`;
+        galleryGrid.appendChild(wrap);
+        revealObserver.observe(wrap);
+      });
 
-        if (!customerName) {
-          alert("Silakan isi nama pemesan.");
-          return;
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      let currentIdx = 0;
+      function openLightbox(idx) {
+        currentIdx = idx;
+        lightboxImg.src = `https://picsum.photos/id/${galleryIds[idx]}/1200/1200`;
+        lightbox.classList.remove("hidden");
+        lightbox.classList.add("flex");
+      }
+      document.querySelectorAll("#galleryGrid img").forEach((img) => {
+        img.addEventListener("click", () =>
+          openLightbox(parseInt(img.dataset.idx)),
+        );
+      });
+      document.getElementById("lightboxClose").addEventListener("click", () => {
+        lightbox.classList.add("hidden");
+        lightbox.classList.remove("flex");
+      });
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+          lightbox.classList.add("hidden");
+          lightbox.classList.remove("flex");
         }
+      });
+      document
+        .getElementById("lightboxNext")
+        .addEventListener("click", () =>
+          openLightbox((currentIdx + 1) % galleryIds.length),
+        );
+      document
+        .getElementById("lightboxPrev")
+        .addEventListener("click", () =>
+          openLightbox(
+            (currentIdx - 1 + galleryIds.length) % galleryIds.length,
+          ),
+        );
 
-        if (!tableNumber) {
-          alert("Silakan isi nomor meja.");
-          return;
-        }
+      /* ---------- Counter animation ---------- */
+      const counters = document.querySelectorAll(".counter");
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              const target = parseFloat(el.dataset.target);
+              const decimals = parseInt(el.dataset.decimal || "0");
+              let current = 0;
+              const duration = 1600;
+              const start = performance.now();
+              function tick(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                current = target * progress;
+                el.textContent = current.toFixed(decimals);
+                if (progress < 1) requestAnimationFrame(tick);
+                else el.textContent = target.toFixed(decimals);
+              }
+              requestAnimationFrame(tick);
+              counterObserver.unobserve(el);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+      counters.forEach((c) => counterObserver.observe(c));
 
-        const noWa = "628888200925";
-
-        let pesan = `*PESANAN BARU*\n\n`;
-
-        pesan += `*Atas Nama* : ${customerName}\n`;
-        pesan += `*Nomor Meja* : ${tableNumber}\n\n`;
-
-        pesan += `*Detail Pesanan*\n`;
-        pesan += `━━━━━━━━━━━━━━━━━━\n`;
-
-        cart.forEach((item, index) => {
-          pesan += `${index + 1}. *${item.name}*\n`;
-          pesan += `   • Jumlah : ${item.qty}\n`;
-          pesan += `   • Harga : Rp ${item.price.toLocaleString("id-ID")}\n`;
-          pesan += `   • Subtotal : Rp ${(item.price * item.qty).toLocaleString(
-            "id-ID",
-          )}\n\n`;
+      /* ---------- Testimonial slider ---------- */
+      const testiTrack = document.getElementById("testiTrack");
+      const testiDots = document.querySelectorAll(".testiDot");
+      let testiIdx = 0;
+      function goToTesti(i) {
+        testiIdx = i;
+        testiTrack.style.transform = `translateX(-${i * 100}%)`;
+        testiDots.forEach((d, idx) => {
+          d.classList.toggle("bg-primary", idx === i);
+          d.classList.toggle("bg-primary/30", idx !== i);
         });
-
-        const total = cart.reduce((total, item) => {
-          return total + item.price * item.qty;
-        }, 0);
-
-        pesan += `━━━━━━━━━━━━━━━━━━\n`;
-        pesan += `*TOTAL* : Rp ${total.toLocaleString("id-ID")}\n\n`;
-
-        if (catatan !== "") {
-          pesan += `*Catatan*\n`;
-          pesan += `${catatan}\n\n`;
-        }
-
-        pesan += `Terima kasih \n`;
-        pesan += `Mohon konfirmasi pesanan saya ya.`;
-
-        const url = `https://wa.me/${noWa}?text=${encodeURIComponent(pesan)}`;
-
-        window.open(url, "_blank");
       }
-    </script>
+      testiDots.forEach((dot) =>
+        dot.addEventListener("click", () =>
+          goToTesti(parseInt(dot.dataset.idx)),
+        ),
+      );
+      setInterval(() => goToTesti((testiIdx + 1) % testiDots.length), 5000);
 
-    <!-- Script Tambah ke Keranjang -->
-    <script>
-      let cart = [];
-
-      const cartModal = document.getElementById("cartModal");
-      const cartItemsContainer = document.getElementById("cartItems");
-      const cartTotal = document.getElementById("cartTotal");
-      const cartCountEl = document.getElementById("cart-count");
-      const cartFooter = document.querySelector(".cart-footer");
-
-      function openCart() {
-        cartModal.style.display = "flex";
-        renderCart();
-      }
-
-      function closeCart() {
-        cartModal.style.display = "none";
-      }
-
-      function renderCart() {
-        cartItemsContainer.innerHTML = "";
-        let total = 0;
-
-        if (cart.length === 0) {
-          cartItemsContainer.innerHTML = `
-        <div style="text-align: center; padding: 20px;">
-          <i class="ri-shopping-cart-line" style="font-size: 48px; color: #aaa;"></i>
-          <p style="margin-top: 10px; font-size: 16px; color: #666;">Maaf, keranjang kamu masih kosong.</p>
-        </div>
-      `;
-          cartFooter.style.display = "none";
-          return;
-        }
-
-        cart.forEach((item, index) => {
-          const itemTotal = item.price * item.qty;
-          total += itemTotal;
-
-          cartItemsContainer.innerHTML += `
-            <div class="cart-item">
-              <div style="flex: 1;">
-                <h4 style="margin: 0 0 4px 0;">${item.name}</h4>
-                <p style="margin: 0; font-size: 14px; color: #555;">Harga: Rp. ${item.price.toLocaleString("id-ID")}</p>
-                <p style="margin: 0; font-size: 14px; color: #555;">Subtotal: Rp. ${itemTotal.toLocaleString("id-ID")}</p>
-              </div>
-              <div class="qty-controls">
-                <button onclick="changeQty(${index}, -1)">-</button>
-                <span>${item.qty}</span>
-                <button onclick="changeQty(${index}, 1)">+</button>
-                <button class="remove-btn" onclick="removeItem(${index})">
-                    <i class="fa-solid fa-trash-can"></i>
-                </button>
-              </div>
-            </div>
-          `;
-        });
-
-        cartTotal.textContent = "Rp. " + total.toLocaleString("id-ID");
-        cartFooter.style.display = "flex";
-      }
-
-      function changeQty(index, delta) {
-        cart[index].qty += delta;
-        if (cart[index].qty <= 0) cart.splice(index, 1);
-        updateCart();
-      }
-
-      function removeItem(index) {
-        cart.splice(index, 1);
-        updateCart();
-      }
-
-      function updateCart() {
-        renderCart();
-        cartCountEl.textContent = cart.length;
-      }
-
-      // Tambah ke keranjang
-      document.querySelectorAll(".add-to-cart-btn").forEach((btn, idx) => {
+      /* ---------- FAQ accordion ---------- */
+      document.querySelectorAll(".faq-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const card = btn.closest(".popular__card");
-          const name = card.querySelector("h4").textContent;
-          const price = parseInt(
-            card
-              .querySelector("h3")
-              .textContent.replace("Rp. ", "")
-              .replace(".", ""),
-          );
-
-          const existing = cart.find((item) => item.name === name);
-          if (existing) {
-            existing.qty++;
-          } else {
-            cart.push({ name, price, qty: 1 });
+          const content = btn.nextElementSibling;
+          const icon = btn.querySelector(".faq-icon");
+          const isOpen = content.style.maxHeight;
+          document
+            .querySelectorAll(".acc-content")
+            .forEach((c) => (c.style.maxHeight = null));
+          document
+            .querySelectorAll(".faq-icon")
+            .forEach((i) => i.classList.remove("rotate-180"));
+          if (!isOpen) {
+            content.style.maxHeight = content.scrollHeight + "px";
+            icon.classList.add("rotate-180");
           }
-
-          updateCart();
         });
       });
 
-      // Klik icon cart buat buka modal
-      document
-        .querySelector(".nav__btns .btn")
-        .addEventListener("click", openCart);
+      /* ---------- Back to top ---------- */
+      const backToTop = document.getElementById("backToTop");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 500) {
+          backToTop.classList.remove("opacity-0", "pointer-events-none");
+        } else {
+          backToTop.classList.add("opacity-0", "pointer-events-none");
+        }
+      });
+      backToTop.addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: "smooth" }),
+      );
     </script>
   </body>
 </html>
